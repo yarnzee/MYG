@@ -9,8 +9,8 @@
 <script>try{var __t=localStorage.getItem("gymTheme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@900&display=swap"></noscript>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -271,7 +271,7 @@
   ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
   ::view-transition-old(root) { z-index:1; } ::view-transition-new(root) { z-index:2; }
   .inkwipe { position:fixed; inset:0; z-index:9999; pointer-events:none; }
-  @media (prefers-reduced-motion: reduce) { #moreView.glide > .sect, #moreView.glide > .group { animation:none; } #navPill, .searchbox, .searchbox #searchToggle .ic, .sortbtn .sortlab, .sortpop, .sortpop.open { transition:none; } .skel .sk, .handoff > .card { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .segpill { transition:none; } #moreView.glide > .sect, #moreView.glide > .group { animation:none; } #navPill, .searchbox, .searchbox #searchToggle .ic, .sortbtn .sortlab, .sortpop, .sortpop.open { transition:none; } .skel .sk, .handoff > .card { animation:none; } }
 
 
   /* ---------- login: brand on top, form in the thumb zone at the bottom ---------- */
@@ -286,6 +286,12 @@
   .fld input { padding-inline-start:46px; }
   .fld input#password { padding-inline-end:52px; }
   #loginView .sheet .fld .eye { position:absolute; inset-inline-end:4px; top:4px; width:44px; height:44px; min-height:0; margin:0; padding:0; border-radius:12px; background:transparent; color:var(--muted); display:flex; align-items:center; justify-content:center; }
+  .swap { position:relative; display:block; width:22px; height:22px; }
+  .swap .ic { position:absolute; inset:0; width:22px; height:22px; transition:opacity .2s ease-out, filter .2s ease-out, transform .2s ease-out; }
+  .swap .b { opacity:0; filter:blur(4px); transform:scale(.25); }
+  [aria-pressed="true"] > .swap .a { opacity:0; filter:blur(4px); transform:scale(.25); }
+  [aria-pressed="true"] > .swap .b { opacity:1; filter:blur(0); transform:none; }
+  @media (prefers-reduced-motion: reduce) { .swap .ic { transition:none; } }
   .fld .eye[aria-pressed="true"] { color:var(--accent); }
   .fld .eye:not(:disabled):active { background:var(--press); transform:none; }
   #loginView .sheet { background:var(--surface); border-radius:28px 28px 0 0; padding:8px 22px calc(26px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -8px 30px rgba(0,0,0,.12); }
@@ -346,34 +352,44 @@
     nav button.active:hover { background:var(--accent-bg); }
     button:disabled:hover { background:var(--dis-bg); }
     button.done:hover { background:var(--accent-bg); }
-    .seg button[aria-pressed="true"]:hover { background:var(--ink); }
+    .seg button[aria-pressed="true"]:hover { background:transparent; }
   }
-  .seg { display:flex; gap:4px; margin-top:8px; padding:4px; background:var(--field); border-radius:16px; box-shadow:inset 0 0 0 1px var(--line); }
-  .seg button { margin:0; flex:1; min-height:44px; border-radius:12px; background:transparent; color:var(--text); border:0; font-size:15px; font-weight:600; }
-  .seg button[aria-pressed="true"] { background:var(--ink); color:var(--paper); outline:2px solid var(--accent); outline-offset:2px; }
+  .seg { position:relative; display:flex; gap:4px; margin-top:8px; padding:4px; background:var(--field); border-radius:16px; box-shadow:inset 0 0 0 1px var(--line); }
+  .seg button { position:relative; z-index:1; margin:0; flex:1; min-height:44px; border-radius:12px; background:transparent; color:var(--text); border:0; font-size:15px; font-weight:600; }
+  .seg button[aria-pressed="true"], .seg button[aria-pressed="true"]:not(:disabled):active { background:transparent; color:var(--paper); }
+  .seg button:not(:disabled):active { background:transparent; }
+  .seg button { transition-property:transform, color; }
+  .segpill { position:absolute; inset-block-start:4px; inset-inline-start:0; width:0; height:0; border-radius:12px; background:var(--ink); outline:2px solid var(--accent); outline-offset:2px; z-index:0; pointer-events:none;
+             transition:transform .4s cubic-bezier(.2, 0, 0, 1), width .4s cubic-bezier(.2, 0, 0, 1); }
+  .segpill.instant { transition:none; }
   .seg button:not([aria-pressed="true"]):hover { background:var(--press); }
-  /* ---------- opening animation: a dumbbell rolls corner to corner and reveals the app's colours ---------- */
-  #splash { position:fixed; inset:0; z-index:50; overflow:hidden; background:linear-gradient(45deg, #0a0a0a 50%, #ffffff 50%); transition:opacity .38s ease-out; }
+  /* ---------- opening animation: "The Lock-In" ---------- */
+  #splash { position:fixed; inset:0; z-index:50; overflow:hidden; isolation:isolate; display:flex; align-items:center; justify-content:center; background:#0B0B0D; --accent-lime:#C8FF3E; transition:opacity .4s ease-out; }
   #splash.leaving { opacity:0; pointer-events:none; }
-  #splash .theme { position:absolute; inset:0; background:linear-gradient(165deg, #2B3699 0%, #1A1A5A 75%); clip-path:polygon(0 0, 0 0, 0 0); }
-  :root[data-theme="dark"] #splash .theme { background:linear-gradient(165deg, #1B2D3A 0%, #06141B 80%); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"]) #splash .theme { background:linear-gradient(165deg, #1B2D3A 0%, #06141B 80%); } }
-  #splash .bell { position:absolute; left:-66px; top:-28px; width:132px; height:56px; color:#7C8BF0; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); opacity:0; will-change:transform; }
-  #splash .bell svg { width:100%; height:100%; display:block; }
-  #splash .mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding:24px; }
-  #splash .mid > * { opacity:0; }
-  #splash .mid .tile { width:92px; height:92px; border-radius:28px; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; margin-bottom:22px; }
-  #splash .mid .tile img { width:76px; height:76px; display:block; }
-  #splash .mid h1 { margin:0 0 8px; font-size:44px; line-height:1; font-weight:800; letter-spacing:.04em; color:#fff; }
-  #splash .mid p { margin:0; font-size:16px; font-weight:500; opacity:.9; }
-  #splash .mid p .dots span { animation:blink 1.2s infinite both; } #splash .mid p .dots span:nth-child(2) { animation-delay:.2s; } #splash .mid p .dots span:nth-child(3) { animation-delay:.4s; }
-  @keyframes blink { 0%, 80%, 100% { opacity:.2; } 40% { opacity:1; } }
-  #splash.go .mid .tile { animation:splashpop .55s cubic-bezier(.2, 0, 0, 1) .85s both; }
-  #splash.go .mid h1 { animation:splashup .5s ease-out 1.05s both; }
-  #splash.go .mid p { animation:splashup .5s ease-out 1.25s both; }
-  @keyframes splashpop { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:none; } }
-  @keyframes splashup { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion: reduce) { #splash .theme { clip-path:none; } #splash .mid > * { opacity:1; animation:none !important; } #splash .mid p .dots span { animation:none; } }
+  #splash .screen-grain { position:absolute; inset:0; pointer-events:none; z-index:2; opacity:.05; background-image:radial-gradient(rgba(255,255,255,.8) .5px, transparent .5px); background-size:6px 6px; }
+  #splash #chalkCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
+  #splash .bar-assembly { position:relative; width:260px; height:120px; display:flex; align-items:center; justify-content:center; z-index:10; will-change:transform, opacity; }
+  #splash .bar-half { position:absolute; top:50%; width:126px; height:8px; margin-top:-4px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0px, rgba(255,255,255,.16) 1px, rgba(0,0,0,.22) 1px, rgba(0,0,0,.22) 3px), linear-gradient(180deg, #F3F4F6 0%, #9CA3AF 38%, #374151 75%, #6B7280 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.3), 0 6px 18px rgba(0,0,0,.7); will-change:transform, opacity; }
+  #splash .bar-half.left { right:50%; border-radius:3px 0 0 3px; transform-origin:right center; }
+  #splash .bar-half.right { left:50%; border-radius:0 3px 3px 0; transform-origin:left center; }
+  #splash .bar-sleeve { position:absolute; top:-2px; width:34px; height:12px; border-radius:2px; background:linear-gradient(180deg, #F9FAFB 0%, #9CA3AF 35%, #27272A 80%, #52525B 100%); box-shadow:0 2px 10px rgba(0,0,0,.65); }
+  #splash .bar-half.left .bar-sleeve { left:-4px; } #splash .bar-half.right .bar-sleeve { right:-4px; }
+  #splash .center-collar { position:absolute; top:50%; left:50%; width:14px; height:20px; transform:translate(-50%, -50%); border-radius:3px; background:linear-gradient(180deg, #E5E7EB 0%, #6B7280 45%, #18181B 100%); box-shadow:0 0 0 1px rgba(255,255,255,.16); z-index:6; will-change:opacity, transform; }
+  #splash .collar-flash { position:absolute; top:50%; left:50%; width:44px; height:44px; border-radius:50%; border:1.5px solid rgba(255,255,255,.9); transform:translate(-50%, -50%) scale(.3); opacity:0; pointer-events:none; z-index:7; box-shadow:0 0 18px rgba(200,255,62,.5); will-change:transform, opacity; }
+  #splash .plate-group { position:absolute; top:50%; display:flex; align-items:center; gap:3px; z-index:8; opacity:0; will-change:transform, opacity; }
+  #splash .plate-group.left { right:50%; transform-origin:right center; flex-direction:row-reverse; }
+  #splash .plate-group.right { left:50%; transform-origin:left center; flex-direction:row; }
+  #splash .plate { border-radius:5px; background:linear-gradient(180deg, #2B2B31 0%, #141417 30%, #0D0D0F 72%, #232329 100%); border:1px solid rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.08), 0 8px 20px rgba(0,0,0,.75); position:relative; overflow:hidden; }
+  #splash .plate::after { content:''; position:absolute; inset:5px 2px; border-radius:2px; border-left:1px solid rgba(255,255,255,.08); border-right:1px solid rgba(255,255,255,.08); }
+  #splash .plate-lg { width:15px; height:82px; } #splash .plate-md { width:12px; height:62px; }
+  #splash .plate-lg::before { content:''; position:absolute; top:10px; bottom:10px; width:2px; background:var(--accent-lime); opacity:.9; border-radius:2px; }
+  #splash .plate-group.left .plate-lg::before { right:3px; } #splash .plate-group.right .plate-lg::before { left:3px; }
+  #splash .myg-wordmark { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-family:'Inter', 'Plus Jakarta Sans', system-ui, sans-serif; font-size:46px; font-weight:900; color:#fff; letter-spacing:.28em; padding-left:.28em; line-height:1; text-transform:uppercase; z-index:9; opacity:0; text-shadow:0 2px 24px rgba(0,0,0,.9); will-change:opacity, letter-spacing, transform; user-select:none; }
+  #splash .split-glow { position:absolute; top:50%; left:50%; width:160px; height:1px; background:linear-gradient(90deg, transparent, rgba(200,255,62,.75), transparent); transform:translate(-50%, -50%) scaleX(0); opacity:0; z-index:5; pointer-events:none; }
+  #splash .shockwave-ring { position:absolute; top:50%; left:50%; width:140px; height:140px; border-radius:50%; border:1px solid rgba(255,255,255,.85); transform:translate(-50%, -50%) scale(.35); opacity:0; z-index:4; pointer-events:none; will-change:transform, opacity; }
   .hidden { display:none !important; }
 </style>
 </head>
@@ -402,13 +418,19 @@
 </svg>
 <div class="wrap">
 
-  <div id="splash" role="status" aria-live="polite">
-    <div class="theme"></div>
-    <div class="bell" aria-hidden="true"><svg viewBox="0 0 132 56" fill="currentColor"><rect x="28" y="24" width="76" height="8" rx="4"/><rect x="20" y="8" width="13" height="40" rx="5"/><rect x="99" y="8" width="13" height="40" rx="5"/><rect x="8" y="16" width="10" height="24" rx="4"/><rect x="114" y="16" width="10" height="24" rx="4"/><rect x="1" y="24" width="5" height="8" rx="2.5"/><rect x="126" y="24" width="5" height="8" rx="2.5"/></svg></div>
-    <div class="mid">
-      <div class="tile"><img src="logo.png" alt="" width="76" height="76"></div>
-      <h1>MYG</h1>
-      <p>Opening your workspace<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></p>
+  <div id="splash" role="status" aria-live="polite" aria-label="Opening MYG">
+    <div class="screen-grain"></div>
+    <canvas id="chalkCanvas" aria-hidden="true"></canvas>
+    <div class="shockwave-ring" id="shockwaveRing"></div>
+    <div class="split-glow" id="splitGlow"></div>
+    <div class="bar-assembly" id="barAssembly">
+      <div class="bar-half left" id="barLeft"><div class="bar-sleeve"></div></div>
+      <div class="bar-half right" id="barRight"><div class="bar-sleeve"></div></div>
+      <div class="center-collar" id="centerCollar"></div>
+      <div class="collar-flash" id="collarFlash"></div>
+      <div class="plate-group left" id="platesLeft"><div class="plate plate-lg"></div><div class="plate plate-md"></div></div>
+      <div class="plate-group right" id="platesRight"><div class="plate plate-lg"></div><div class="plate plate-md"></div></div>
+      <div class="myg-wordmark" id="mygWordmark">MYG</div>
     </div>
   </div>
 
@@ -424,7 +446,7 @@
       <div class="fld"><svg class="ic lead"><use href="#i-mail"/></svg><input id="email" type="email" autocomplete="username" required></div>
       <label for="password">Password</label>
       <div class="fld"><svg class="ic lead"><use href="#i-lock"/></svg><input id="password" type="password" autocomplete="current-password" required>
-        <button type="button" class="eye" id="pwEye" aria-label="Show password" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+        <button type="button" class="eye" id="pwEye" aria-label="Show password" aria-pressed="false"><span class="swap"><svg class="ic a"><use href="#i-eye"/></svg><svg class="ic b"><use href="#i-eyeoff"/></svg></span></button></div>
       <button type="submit">Log in</button>
     </form>
   </div>
@@ -1976,32 +1998,107 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   };
   const NAV = { tabRed: "red", tabCheckin: "checkin", tabLive: "live", tabAlerts: "alerts", tabMore: "more" };
 
-  // ---- opening animation ----
-  const splashStart = performance.now(), SPLASH_MIN = 2000;
+  // ---- a sliding highlight behind the chosen option in a segmented control (Auto / Light / Dark) ----
+  document.querySelectorAll(".seg").forEach(seg => {
+    const pill = document.createElement("span"); pill.className = "segpill instant"; pill.setAttribute("aria-hidden", "true"); seg.prepend(pill);
+    const place = instant => {
+      const b = seg.querySelector('button[aria-pressed="true"]');
+      if (!b || !b.offsetWidth) return;
+      if (instant) pill.classList.add("instant");
+      pill.style.width = b.offsetWidth + "px"; pill.style.height = b.offsetHeight + "px";
+      pill.style.transform = "translateX(" + b.offsetLeft + "px)";
+      if (instant) { void pill.offsetWidth; pill.classList.remove("instant"); }
+    };
+    new MutationObserver(() => place(false)).observe(seg, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
+    new ResizeObserver(() => place(true)).observe(seg);
+  });
+
+  // ---- opening animation: "The Lock-In" ----
+  const SPLASH_DURATION = 1800;   // length of the animation in ms
+  const SPLASH_SPEED = 1;         // 1 = normal speed, 0.5 = slow motion
+  const splashStart = performance.now();
   const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function playSplash() {
-    const sp = $("splash"), W = innerWidth, H = innerHeight, F = W + H;
-    sp.classList.add("go");
-    if (reducedMotion() || !sp.animate) return;
-    const opt = { duration: 1050, delay: 150, easing: "cubic-bezier(.55, .05, .35, 1)", fill: "both" };
-    const t0 = -0.14, t1 = 1.14;
-    const bell = sp.querySelector(".bell");
-    bell.animate([
-      { opacity: 1, transform: "translate(" + t0 * W + "px," + t0 * H + "px) rotate(0deg)" },
-      { opacity: 1, transform: "translate(" + t1 * W + "px," + t1 * H + "px) rotate(900deg)" }
-    ], opt);
-    sp.querySelector(".theme").animate([
-      { clipPath: "polygon(0 0, " + t0 * F + "px 0, 0 " + t0 * F + "px)" },
-      { clipPath: "polygon(0 0, " + t1 * F + "px 0, 0 " + t1 * F + "px)" }
-    ], opt);
-  }
+  const splashRender = (function () {
+    const g = id => document.getElementById(id);
+    const barAssembly = g("barAssembly"), barLeft = g("barLeft"), barRight = g("barRight"), centerCollar = g("centerCollar"), collarFlash = g("collarFlash"),
+          platesLeft = g("platesLeft"), platesRight = g("platesRight"), mygWordmark = g("mygWordmark"), shockwaveRing = g("shockwaveRing"), splitGlow = g("splitGlow"),
+          chalkCanvas = g("chalkCanvas"), ctx = chalkCanvas.getContext("2d");
+    let particles = [];
+    const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t;
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const dampedOvershoot = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 + 0.055 * Math.sin(t * Math.PI * 2.2) * Math.pow(1 - t, 2.2) - Math.pow(1 - t, 3.2);
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      chalkCanvas.width = innerWidth * dpr; chalkCanvas.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function seedParticles() {
+      particles = [];
+      for (let i = 0; i < 42; i++) particles.push({ x: Math.random(), y: 0.34 + Math.random() * 0.32, vx: (Math.random() - 0.5) * 0.0005, vy: -0.00018 - Math.random() * 0.00045, r: 0.6 + Math.random() * 1.9, alpha: 0.1 + Math.random() * 0.35 });
+    }
+    function renderChalk(tMs) {
+      const w = innerWidth, h = innerHeight; ctx.clearRect(0, 0, w, h);
+      const globalFade = tMs < 1400 ? 1 : 1 - clamp01((tMs - 1400) / 380); if (globalFade <= 0.01) return;
+      const burst = (tMs > 520 && tMs < 1100) ? Math.sin(((tMs - 520) / 580) * Math.PI) * 0.45 : 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const px = ((p.x + p.vx * tMs) % 1 + 1) % 1 * w, py = ((p.y + p.vy * tMs * 0.65) % 1 + 1) % 1 * h;
+        const twinkle = 0.6 + 0.4 * Math.sin(tMs * 0.005 + i * 1.7), a = (p.alpha * twinkle + burst * 0.35) * globalFade;
+        ctx.fillStyle = "rgba(244, 244, 245, " + a.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function renderFrame(t) {
+      const T = Math.max(0, Math.min(SPLASH_DURATION, t));
+      const p1 = clamp01(T / 260), barScaleIn = lerp(0.86, 1, easeOutCubic(p1));
+      const barOpacity = T < 1400 ? easeOutCubic(p1) : 1 - easeOutCubic(clamp01((T - 1400) / 260));
+      const loadT = clamp01((T - 300) / 360), plateSpring = dampedOvershoot(loadT);
+      let flexY = 0; if (T >= 520 && T <= 860) { const ft = (T - 520) / 340; flexY = Math.sin(ft * Math.PI * 2.5) * 2.2 * Math.pow(1 - ft, 2); }
+      const revealT = clamp01((T - 900) / 380), revealEase = easeInOutCubic(revealT);
+      const startOffset = 158, loadedOffset = 78, bracketOffset = 74;
+      let plateOffset = startOffset, plateOpacity = 0;
+      if (T >= 290) { plateOpacity = clamp01((T - 290) / 80); plateOffset = lerp(startOffset, loadedOffset, plateSpring); }
+      if (T >= 900) plateOffset = lerp(loadedOffset, bracketOffset, revealEase);
+      platesLeft.style.opacity = plateOpacity.toFixed(3); platesRight.style.opacity = plateOpacity.toFixed(3);
+      platesLeft.style.transform = "translate3d(-" + plateOffset.toFixed(2) + "px, -50%, 0)"; platesRight.style.transform = "translate3d(" + plateOffset.toFixed(2) + "px, -50%, 0)";
+      const barSplit = lerp(0, 72, revealEase), barHalfOpacity = 1 - clamp01((T - 940) / 280), sx = lerp(1, 0.35, revealEase).toFixed(3);
+      barLeft.style.opacity = barHalfOpacity.toFixed(3); barRight.style.opacity = barHalfOpacity.toFixed(3);
+      barLeft.style.transform = "translate3d(-" + barSplit.toFixed(2) + "px, 0, 0) scaleX(" + sx + ")"; barRight.style.transform = "translate3d(" + barSplit.toFixed(2) + "px, 0, 0) scaleX(" + sx + ")";
+      splitGlow.style.opacity = (T > 900 && T < 1420 ? Math.sin(clamp01((T - 900) / 520) * Math.PI) * 0.85 : 0).toFixed(3);
+      splitGlow.style.transform = "translate(-50%, -50%) scaleX(" + lerp(0.1, 1.15, revealEase).toFixed(3) + ")";
+      centerCollar.style.opacity = (T < 920 ? 1 : 1 - clamp01((T - 920) / 140)).toFixed(3);
+      const flashT = clamp01((T - 540) / 280);
+      if (T >= 540 && T <= 820) { collarFlash.style.opacity = (1 - flashT).toFixed(3); collarFlash.style.transform = "translate(-50%, -50%) scale(" + lerp(0.35, 2.2, easeOutCubic(flashT)).toFixed(3) + ")"; } else collarFlash.style.opacity = "0";
+      const tracking = lerp(0.34, 0.08, easeOutCubic(clamp01((T - 920) / 380))), wmScale = lerp(0.92, 1, easeOutCubic(clamp01((T - 920) / 340)));
+      mygWordmark.style.opacity = clamp01((T - 940) / 220).toFixed(3); mygWordmark.style.letterSpacing = tracking.toFixed(3) + "em"; mygWordmark.style.paddingLeft = tracking.toFixed(3) + "em";
+      mygWordmark.style.transform = "translate(-50%, -50%) scale(" + wmScale.toFixed(3) + ")";
+      const handoffT = clamp01((T - 1400) / 380), shockT = clamp01((T - 1340) / 420);
+      if (T >= 1340 && T <= 1760) { shockwaveRing.style.opacity = (0.75 * (1 - shockT)).toFixed(3); shockwaveRing.style.transform = "translate(-50%, -50%) scale(" + lerp(0.4, 2.8, easeOutCubic(shockT)).toFixed(3) + ")"; } else shockwaveRing.style.opacity = "0";
+      const stageScale = T < 1400 ? barScaleIn : lerp(1, 1.08, easeInOutCubic(handoffT));
+      barAssembly.style.transform = "translate3d(0, " + flexY.toFixed(2) + "px, 0) scale(" + stageScale.toFixed(3) + ")"; barAssembly.style.opacity = barOpacity.toFixed(3);
+      renderChalk(T);
+    }
+    resizeCanvas(); seedParticles();
+    let now = 0;
+    addEventListener("resize", () => { resizeCanvas(); renderFrame(now); });
+    return { renderFrame, play() {
+      let last = null;
+      renderFrame(0);
+      (function tick(ts) {
+        if (last === null) last = ts;
+        now += (ts - last) * SPLASH_SPEED; last = ts;
+        renderFrame(now);
+        if (now < SPLASH_DURATION) requestAnimationFrame(tick);
+      })(performance.now());
+    }, still() { renderFrame(1250); } };
+  })();
   function hideSplash() {
     const sp = $("splash"); if (sp.classList.contains("hidden") || sp.dataset.leaving) return;
     sp.dataset.leaving = "1";
-    const wait = reducedMotion() ? 0 : Math.max(0, SPLASH_MIN - (performance.now() - splashStart));
-    setTimeout(() => { sp.classList.add("leaving"); setTimeout(() => sp.classList.add("hidden"), 400); }, wait);
+    const total = SPLASH_DURATION / SPLASH_SPEED;
+    const wait = reducedMotion() ? 600 : Math.max(0, total - (performance.now() - splashStart));
+    setTimeout(() => { sp.classList.add("leaving"); setTimeout(() => sp.classList.add("hidden"), 420); }, wait);
   }
-  playSplash();
+  if (reducedMotion()) splashRender.still(); else splashRender.play();
 
   // ---- gliding tab pill ----
   function movePill(instant) {
@@ -3492,7 +3589,6 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     pw.type = show ? "text" : "password";
     $("pwEye").setAttribute("aria-pressed", show ? "true" : "false");
     $("pwEye").setAttribute("aria-label", show ? "Hide password" : "Show password");
-    $("pwEye").querySelector("use").setAttribute("href", show ? "#i-eyeoff" : "#i-eye");
     pw.focus();
   });
   $("loginForm").addEventListener("submit", async e => {
