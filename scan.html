@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MYG Check-in</title>
-<meta name="theme-color" content="#F2F2F2">
+<meta name="theme-color" content="#F4F3FB">
 <script>try{var __t=localStorage.getItem("gymTheme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t;}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"></noscript>
 <style>
-  :root { --bg:#F2F2F2; --card:#ffffff; --text:#2B2B2B; --muted:#5C5C5C; --line:#D4D4D4; --accent:#2B2B2B; --okc:#17794a; --bad:#c9252f; --field:#F8F8F8; --btn-dis-bg:#E6E6E6; --btn-dis-fg:#767676; --press:#000000; --ink:#2B2B2B; --paper:#ffffff;
+  :root { --bg:#F4F3FB; --card:#ffffff; --text:#14143F; --muted:#5D5F82; --line:#E2E3F1; --accent:#20276F; --okc:#17794a; --bad:#c9252f; --field:#F5F5FD; --btn-dis-bg:#E6E7F2; --btn-dis-fg:#74779A; --press:#12154F; --ink:#20276F; --btn-bg:linear-gradient(90deg, #1A1A5A, #31409F); --paper:#ffffff;
           --font:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color-scheme:light; }
   * { box-sizing: border-box; }
-  :root[data-theme="dark"] { --bg:#06141B; --card:#11212D; --text:#E3E6E5; --muted:#9BA8AB; --line:#253745; --accent:#CCD0CF; --okc:#6FD0A0; --bad:#F08A8F; --field:#0B1A24; --btn-dis-bg:#192A37; --btn-dis-fg:#6E808C; --press:#F2F4F3; --ink:#CCD0CF; --paper:#06141B; color-scheme:dark; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"]) { --bg:#06141B; --card:#11212D; --text:#E3E6E5; --muted:#9BA8AB; --line:#253745; --accent:#CCD0CF; --okc:#6FD0A0; --bad:#F08A8F; --field:#0B1A24; --btn-dis-bg:#192A37; --btn-dis-fg:#6E808C; --press:#F2F4F3; --ink:#CCD0CF; --paper:#06141B; color-scheme:dark; } }
+  :root[data-theme="dark"] { --btn-bg:var(--ink); --bg:#06141B; --card:#11212D; --text:#E3E6E5; --muted:#9BA8AB; --line:#253745; --accent:#CCD0CF; --okc:#6FD0A0; --bad:#F08A8F; --field:#0B1A24; --btn-dis-bg:#192A37; --btn-dis-fg:#6E808C; --press:#F2F4F3; --ink:#CCD0CF; --paper:#06141B; color-scheme:dark; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"]) { --btn-bg:var(--ink); --bg:#06141B; --card:#11212D; --text:#E3E6E5; --muted:#9BA8AB; --line:#253745; --accent:#CCD0CF; --okc:#6FD0A0; --bad:#F08A8F; --field:#0B1A24; --btn-dis-bg:#192A37; --btn-dis-fg:#6E808C; --press:#F2F4F3; --ink:#CCD0CF; --paper:#06141B; color-scheme:dark; } }
   body { margin:0; font-family:var(--font); background:var(--bg); color:var(--text); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; line-height:1.45; }
   .wrap { width:100%; max-width:440px; margin:0 auto; flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:16px 12px 12px; }
   .card { background:var(--card); border-radius:28px; padding:26px 22px 22px; box-shadow:0 2px 6px rgba(16,24,40,.06), 0 12px 36px rgba(16,24,40,.12); }
@@ -24,7 +24,7 @@
           color:var(--text); font-size:20px; font-family:inherit; letter-spacing:1px; }
   input:focus-visible { outline:0; box-shadow:inset 0 0 0 2px var(--accent); }
   button { -webkit-tap-highlight-color:transparent; }
-  button { width:100%; min-height:60px; margin-top:20px; padding:14px; border:0; border-radius:18px; background:var(--ink); color:var(--paper); font-family:inherit; font-size:18px; font-weight:700; }
+  button { width:100%; min-height:60px; margin-top:20px; padding:14px; border:0; border-radius:18px; background:var(--btn-bg, var(--ink)); color:var(--paper); font-family:inherit; font-size:18px; font-weight:700; }
   button:active { background:var(--press); transform:scale(.985); }
   button:disabled { background:var(--btn-dis-bg); color:var(--btn-dis-fg); }
   #msg { margin-top:16px; font-size:17px; line-height:1.4; min-height:24px; }
@@ -74,6 +74,18 @@
   button.link { background:transparent; color:var(--muted); min-height:44px; margin-top:12px; font-size:15px; font-weight:600; text-decoration:underline; }
   .stagger > * { animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
   .stagger > *:nth-child(2) { animation-delay:.12s; } .stagger > *:nth-child(3) { animation-delay:.24s; } .stagger > *:nth-child(4) { animation-delay:.36s; }
+
+  .aura { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px 14px 24px; min-height:140px; }
+  .aura.hidden { display:none; }
+  .aura .tag { font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 14px; }
+  .aura .tag2 { font-size:13px; font-weight:600; color:var(--muted); margin:0 0 10px; }
+  .aura .tag { margin-bottom:6px; color:var(--accent); }
+  .aura .q { margin:0; max-width:22em; font-size:24px; line-height:1.3; font-weight:700; letter-spacing:-.01em; text-wrap:balance; }
+  .aura .m { margin:12px 0 0; max-width:26em; font-size:16px; line-height:1.5; color:var(--muted); text-wrap:pretty; }
+  .aura .by { margin:16px 0 0; font-size:14px; font-weight:600; color:var(--muted); }
+  .aura > * { animation:auraIn .6s ease-out both; } .aura > *:nth-child(2) { animation-delay:.12s; } .aura > *:nth-child(3) { animation-delay:.24s; } .aura > *:nth-child(4) { animation-delay:.36s; } .aura > *:nth-child(5) { animation-delay:.48s; }
+  @keyframes auraIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .aura > * { animation:none; } }
   @media (prefers-reduced-motion: reduce) { .badge, .badge .ring, .badge .mark, #details, .stagger > * { animation:none; stroke-dashoffset:0; } }
 </style>
 </head>
@@ -92,6 +104,7 @@
     <div id="msg" aria-live="polite"></div>
   </div>
 
+  <div class="aura hidden" id="aura"></div>
   <div class="card result hidden" id="resultCard" aria-live="polite"></div>
 </div>
 
@@ -113,7 +126,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
-  function view(name) { ["loadingCard", "pinCard", "resultCard"].forEach(id => $(id).classList.toggle("hidden", id !== name)); }
+  function view(name) { ["loadingCard", "pinCard", "resultCard"].forEach(id => $(id).classList.toggle("hidden", id !== name)); $("aura").classList.add("hidden"); }
 
   function show(big, small, cls) {
     const m = $("msg"); m.replaceChildren();
@@ -142,10 +155,128 @@
   const fmtDur = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min";
   const fmtTime = iso => new Date(iso).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
 
+
+  // ---- words that fill the space above the card ----
+  const GYM_NAME = "Your Gym Name";   // put the real gym name here, for example "Iron Pulse Fitness"
+  const GYM_TEAM = "Your Gym Team";   // used to sign the thank-you note, for example "Team Iron Pulse Fitness"
+  const QUOTES = [
+ "Showing up is the hardest rep. You just did it.",
+ "Small steps every day add up to big changes.",
+ "You do not have to be extreme, just consistent.",
+ "Your future self is already thanking you.",
+ "Strong is built one session at a time.",
+ "Today's effort is tomorrow's strength.",
+ "Progress, not perfection.",
+ "The best workout is the one you actually do.",
+ "Every rep is a vote for the person you want to become.",
+ "Discipline is choosing what you want most over what you want now.",
+ "You are stronger than your excuses.",
+ "Slow progress is still progress.",
+ "Make today count, your body will remember.",
+ "Energy comes after you start, not before.",
+ "One good workout can change the whole day.",
+ "You never regret a workout you finished.",
+ "Be proud of yourself for turning up.",
+ "Strength grows in the moments you think you cannot.",
+ "Train the body, calm the mind.",
+ "Another day, another chance to get better.",
+ "Consistency beats intensity every time.",
+ "Start where you are, use what you have, do what you can.",
+ "Your only competition is who you were yesterday.",
+ "Sweat now, shine later.",
+ "Healthy habits are the best gift you can give yourself.",
+ "Keep going. Results are on their way.",
+ "Good things come to those who keep showing up.",
+ "Fitness is not a destination, it is a way of living.",
+ "Be patient with your body, it is working hard for you.",
+ "Today is a great day to be a little stronger.",
+ "Let the hard work be your loudest voice.",
+ "Don't count the days, make the days count.",
+ "A little pain today, a lot of pride tomorrow.",
+ "Believe in the work you are putting in.",
+ "Your body can stand almost anything. Convince your mind.",
+ "Rest when you must, but never quit.",
+ "The hardest part was getting here. Now enjoy it.",
+ "Push a little more than yesterday.",
+ "You are building something nobody can take away.",
+ "Fall in love with taking care of yourself.",
+ "Every healthy choice counts.",
+ "Move your body, lift your mood.",
+ "Great things are built by ordinary days done well.",
+ "Take the next step. That is all you need to do.",
+ "You showed up. That already makes this a good day.",
+ "Stay focused, stay humble, keep lifting.",
+ "Do it for the energy, the confidence and the smile.",
+ "Turn your wants into plans and your plans into action.",
+ "Strong body, clear mind, happy heart.",
+ "Today you are one workout closer to your goal.",
+ "Hard work looks good on you.",
+ "Keep your promise to yourself.",
+ "Little by little, a little becomes a lot.",
+ "Dream big, train steady.",
+ "The work is quiet, the results are loud.",
+ "Feel the effort, trust the process.",
+ "Win the morning, win the day. Or the evening, it works too.",
+ "Challenge yourself, you may surprise yourself.",
+ "Your streak starts with today.",
+ "Make every session a little better than the last."
+];
+  const THANKS = [
+ [
+  "Thank you for choosing our gym",
+  "It means a lot to us that you trust us with your fitness journey. We are proud to train alongside you and we will keep making this a place you enjoy coming to."
+ ],
+ [
+  "Thank you for being part of our family",
+  "Every member makes this gym what it is. Your effort and energy inspire everyone around you. We are glad you chose us."
+ ],
+ [
+  "Great work today, thank you",
+  "We truly appreciate you spending your time with us. Rest well, eat well and come back stronger. We will be here, ready for you."
+ ],
+ [
+  "We are grateful to have you",
+  "Thank you for choosing our gym and for putting in the work. Your commitment makes us want to do better every single day."
+ ],
+ [
+  "Thank you for trusting us",
+  "Your health is the best investment you can make and we are honoured to be part of it. See you at your next session."
+ ]
+];
+  const QUOTE_GAP_DAYS = 28;
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  const dayKey = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  // A quote is not repeated for 4 weeks. After that it may come back, in random order.
+  // The same quote stays for the whole day, so scanning twice does not use up two quotes.
+  function pickQuote() {
+    const today = dayKey(), last = lsGet("mygQuoteToday");
+    if (last && last.day === today && QUOTES[last.i]) return QUOTES[last.i];
+    const seen = lsGet("mygQuotes") || {}, now = Date.now(), gap = QUOTE_GAP_DAYS * 864e5;
+    let pool = QUOTES.map((_, i) => i).filter(i => !seen[i] || now - seen[i] >= gap);
+    if (!pool.length) { const oldest = Math.min(...Object.values(seen)); pool = QUOTES.map((_, i) => i).filter(i => seen[i] === oldest); }
+    const i = pool[Math.floor(Math.random() * pool.length)];
+    seen[i] = now;
+    for (const k of Object.keys(seen)) if (now - seen[k] >= gap) delete seen[k];
+    lsSet("mygQuotes", seen); lsSet("mygQuoteToday", { day: today, i });
+    return QUOTES[i];
+  }
+  function showAura(kind, name) {
+    const a = $("aura"); a.replaceChildren();
+    if (kind === "checkin") {
+      a.append(el("p", "tag", GYM_NAME), el("p", "tag2", "Today's thought"), el("p", "q", "\u201C" + pickQuote() + "\u201D"));
+    } else if (kind === "checkout") {
+      const t = THANKS[Math.floor(Math.random() * THANKS.length)];
+      const head = GYM_NAME && t[0] === THANKS[0][0] ? "Thank you for choosing " + GYM_NAME : t[0];
+      a.append(el("p", "tag", GYM_NAME), el("p", "tag2", "A note from the owner"), el("p", "q", head + (name ? ", " + name.split(" ")[0] : "") + "!"), el("p", "m", t[1]), el("p", "by", "\u2014 " + GYM_TEAM));
+    } else { a.classList.add("hidden"); return; }
+    a.classList.remove("hidden");
+  }
+
   async function showCheckout(r) {
     const card = $("resultCard"); card.replaceChildren();
     card.append(badge("ok"), el("h2", "", "Checked out"), el("p", "sub2", "See you soon, " + r.name + "!"));
-    view("resultCard");
+    view("resultCard"); showAura("checkout", r.name);
     await wait(reduced ? 0 : 1500);
     card.querySelector(".badge").classList.add("small");
     const d = el("div"); d.id = "details";
@@ -172,7 +303,7 @@
       card.append(notYou()); view("resultCard"); return;
     }
     card.append(badge("ok"), el("h2", "", r.already ? "Already checked in" : "Checked in"), el("p", "sub2", "Welcome, " + r.name + "! Scan again when you leave to check out."));
-    view("resultCard");
+    view("resultCard"); showAura("checkin", r.name);
     await wait(reduced ? 0 : 1500);
     card.querySelector(".badge").classList.add("small");
     const d = el("div"); d.id = "details";
