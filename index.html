@@ -228,18 +228,41 @@
   @keyframes shimmer { from { background-position:150% 0; } to { background-position:-50% 0; } }
   .handoff > .card { animation:cardin .22s ease-out both; }
   @keyframes cardin { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-  /* ---------- members: search roll-in and sort ---------- */
-  .searchroll { position:relative; animation:rollin .45s cubic-bezier(.2, 0, 0, 1) both; }
-  .searchroll .ic { position:absolute; inset-inline-start:16px; top:50%; margin-top:-11px; color:var(--muted); pointer-events:none; }
-  .searchroll input { padding-inline-start:46px; }
-  @keyframes rollin { from { clip-path:inset(0 100% 0 0 round 14px); opacity:.4; } to { clip-path:inset(0 0 0 0 round 14px); opacity:1; } }
-  .sortrow { display:flex; gap:6px; margin-top:12px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none; }
-  .sortrow::-webkit-scrollbar { display:none; }
-  .sortrow button { width:auto; flex:none; margin:0; min-height:40px; padding:8px 13px; border-radius:999px; font-size:14px; background:var(--accent-bg); color:var(--accent); }
-  .sortrow button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  /* ---------- members: search that rolls open, sort menu ---------- */
+  .mtool { position:relative; display:flex; gap:10px; align-items:stretch; }
+  .searchbox { position:relative; flex:0 0 52px; min-width:0; height:52px; border-radius:14px; background:var(--field); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;
+               transition:flex-basis .4s cubic-bezier(.2, 0, 0, 1); }
+  .searchbox.open { flex:1 1 100%; }
+  .searchbox #searchToggle { position:absolute; inset-block-start:0; inset-inline-start:0; width:52px; height:52px; min-height:0; margin:0; padding:0; border-radius:14px; background:transparent; color:var(--muted); display:flex; align-items:center; justify-content:center; }
+  .searchbox #searchToggle .ic { transition:transform .5s cubic-bezier(.2, 0, 0, 1); }
+  .searchbox.open #searchToggle .ic { transform:rotate(-360deg); color:var(--accent); }
+  .searchbox input { height:100%; min-height:0; padding:0 14px 0 50px; border-radius:14px; background:transparent; box-shadow:none; border-color:transparent; opacity:0; pointer-events:none; transition:opacity .15s ease-out; }
+  .searchbox.open input { opacity:1; pointer-events:auto; transition-duration:.25s; transition-delay:.15s; }
+  .sortwrap { position:relative; flex:none; display:flex; }
+  .sortbtn { flex:none; width:auto; margin:0; min-height:52px; padding:0 15px; display:flex; align-items:center; border-radius:14px; background:var(--field); color:var(--text);
+             box-shadow:inset 0 0 0 1px var(--line); font-size:15px; font-weight:600; overflow:hidden; }
+  .sortbtn:hover, .sortbtn:not(:disabled):active { background:var(--press); color:var(--text); }
+  .sortbtn .sortlab { display:flex; align-items:center; gap:6px; padding-inline-start:10px; max-width:130px; white-space:nowrap; overflow:hidden; opacity:1;
+                      transition:max-width .4s cubic-bezier(.2, 0, 0, 1), opacity .2s ease-out, padding .4s cubic-bezier(.2, 0, 0, 1); }
+  .sortbtn .chv { width:18px; height:18px; transition:transform .25s ease-out; }
+  .sortbtn[aria-expanded="true"] .chv { transform:rotate(180deg); }
+  .mtool.searching .sortpop { inset-inline-start:auto; inset-inline-end:0; transform-origin:top right; }
+  .mtool.searching .sortlab { max-width:0; opacity:0; padding-inline-start:0; }
+  .sortpop { position:absolute; inset-inline-start:0; top:calc(100% + 8px); z-index:30; min-width:260px; padding:8px; border-radius:20px; background:var(--surface);
+             box-shadow:0 0 0 1px var(--line), 0 14px 36px rgba(0,0,0,.28); transform-origin:top left; opacity:0; transform:scale(.96); visibility:hidden;
+             transition:opacity .15s ease-out, transform .15s ease-out, visibility 0s linear .15s; }
+  .sortpop.open { opacity:1; transform:none; visibility:visible; transition:opacity .22s ease-out, transform .22s cubic-bezier(.2, 0, 0, 1), visibility 0s; }
+  .sortpop button { display:flex; width:100%; margin:0; min-height:52px; padding:10px 14px; align-items:center; justify-content:space-between; gap:16px; border-radius:14px;
+                    background:transparent; color:var(--muted); font-size:16px; font-weight:500; text-align:start; }
+  .sortpop button[aria-checked="true"] { color:var(--text); font-weight:600; }
+  .sortpop button:hover, .sortpop button:not(:disabled):active { background:var(--press); color:var(--text); }
+  .sortpop button i { flex:none; width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--line2); position:relative; transition:box-shadow .15s ease-out; }
+  .sortpop button i::after { content:""; position:absolute; inset:5px; border-radius:50%; background:var(--accent); transform:scale(0); transition:transform .2s cubic-bezier(.2, 0, 0, 1); }
+  .sortpop button[aria-checked="true"] i { box-shadow:inset 0 0 0 2px var(--accent); }
+  .sortpop button[aria-checked="true"] i::after { transform:scale(1); }
   #membersList.swap > .card { animation:fadein .15s ease-out both; }
   @keyframes fadein { from { opacity:0; } to { opacity:1; } }
-  @media (prefers-reduced-motion: reduce) { #navPill { transition:none; } .skel .sk, .searchroll, .handoff > .card { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { #navPill, .searchbox, .searchbox #searchToggle .ic, .sortbtn .sortlab, .sortpop, .sortpop.open { transition:none; } .skel .sk, .handoff > .card { animation:none; } }
 
 
   /* ---------- login: brand on top, form in the thumb zone at the bottom ---------- */
@@ -334,6 +357,8 @@
   <symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.3-2.3a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><circle cx="12" cy="4" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="14" cy="20" r="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 </svg>
 <div class="wrap">
@@ -420,12 +445,23 @@
 
     <div id="membersView" class="hidden">
       <button class="ghost" data-back="more" type="button" style="margin:0 0 12px">‹ More</button>
-      <div class="searchroll" id="searchRoll"><svg class="ic"><use href="#i-search"/></svg><input id="memberFilter" type="search" placeholder="Search name or phone" autocomplete="off" aria-label="Search members"></div>
-      <div class="sortrow" id="sortRow" role="group" aria-label="Sort members">
-        <button type="button" data-sort="az" aria-pressed="true">Name A–Z</button>
-        <button type="button" data-sort="za" aria-pressed="false">Name Z–A</button>
-        <button type="button" data-sort="plan" aria-pressed="false">Plan</button>
-        <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+      <div class="mtool" id="mTool">
+        <div class="searchbox" id="searchBox">
+          <button type="button" id="searchToggle" aria-label="Search members" aria-expanded="false"><svg class="ic"><use href="#i-search"/></svg></button>
+          <input id="memberFilter" type="search" placeholder="Search name or phone" autocomplete="off" aria-label="Search members" tabindex="-1">
+        </div>
+        <div class="sortwrap">
+        <button type="button" class="sortbtn" id="sortBtn" aria-haspopup="true" aria-expanded="false" aria-label="Sort members">
+          <svg class="ic"><use href="#i-sort"/></svg>
+          <span class="sortlab">Sort by<svg class="ic chv"><use href="#i-down"/></svg></span>
+        </button>
+        <div class="sortpop" id="sortPop" role="radiogroup" aria-label="Sort members">
+          <button type="button" role="radio" aria-checked="true" data-sort="az"><span>Name (A to Z)</span><i></i></button>
+          <button type="button" role="radio" aria-checked="false" data-sort="za"><span>Name (Z to A)</span><i></i></button>
+          <button type="button" role="radio" aria-checked="false" data-sort="plan"><span>Plan (Monthly first)</span><i></i></button>
+          <button type="button" role="radio" aria-checked="false" data-sort="new"><span>Recently joined</span><i></i></button>
+        </div>
+        </div>
       </div>
       <div id="membersList" style="margin-top:12px"></div>
     </div>
@@ -2276,7 +2312,8 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
 
   async function loadMembers() {
     showSkeleton($("membersList"), 6);
-    $("searchRoll").style.animation = "none"; void $("searchRoll").offsetWidth; $("searchRoll").style.animation = "";
+    if (!$("memberFilter").value) setSearch(false, true);
+    setSortMenu(false);
     $("count").textContent = "Loading...";
     const { data, error } = await db.from("members")
       .select("id,name,phone,status,pin_set,memberships(plan_name,start_date,expiry_date,status,frozen_on)")
@@ -2325,12 +2362,37 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     }
   }
   $("memberFilter").addEventListener("input", () => renderMembers());
-  $("sortRow").addEventListener("click", e => {
+  function setSearch(open, instant) {
+    const box = $("searchBox");
+    box.classList.toggle("open", open);
+    $("mTool").classList.toggle("searching", open);
+    $("searchToggle").setAttribute("aria-expanded", open ? "true" : "false");
+    $("memberFilter").tabIndex = open ? 0 : -1;
+    if (open) { setSortMenu(false); setTimeout(() => $("memberFilter").focus({ preventScroll: true }), 120); }
+  }
+  function setSortMenu(open) {
+    $("sortPop").classList.toggle("open", open);
+    $("sortBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  $("searchToggle").addEventListener("mousedown", e => e.preventDefault());
+  $("searchToggle").addEventListener("click", () => {
+    const open = $("searchBox").classList.contains("open");
+    if (!open) setSearch(true);
+    else if ($("memberFilter").value) $("memberFilter").focus();
+    else setSearch(false);
+  });
+  $("memberFilter").addEventListener("blur", () => { if (!$("memberFilter").value) setSearch(false); });
+  $("memberFilter").addEventListener("keydown", e => { if (e.key === "Escape") { $("memberFilter").value = ""; renderMembers(); setSearch(false); $("searchToggle").focus(); } });
+  $("sortBtn").addEventListener("click", e => { e.stopPropagation(); setSortMenu(!$("sortPop").classList.contains("open")); });
+  $("sortPop").addEventListener("click", e => {
     const b = e.target.closest("button[data-sort]"); if (!b) return;
     memSort = b.dataset.sort;
-    $("sortRow").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    $("sortPop").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+    setSortMenu(false);
     renderMembers();
   });
+  document.addEventListener("click", e => { if (!e.target.closest("#sortPop")) setSortMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setSortMenu(false); });
 
   function line(label, value, cls) {
     const d = el("div", "meta" + (cls ? " " + cls : ""));
