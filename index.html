@@ -348,6 +348,87 @@
     button.done:hover { background:var(--accent-bg); }
     .seg button[aria-pressed="true"]:hover { background:var(--ink); }
   }
+  .acc { padding:0; overflow:hidden; }
+  .acc .acchead { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:64px; margin:0; padding:18px; border-radius:20px; background:transparent; color:var(--text); text-align:start; }
+  .acc .acchead h2 { margin:0; }
+  .acc .acchead .chv { width:20px; height:20px; color:var(--muted); transition:transform .4s cubic-bezier(.2,0,0,1); }
+  .acc.open .acchead .chv { transform:rotate(180deg); color:var(--accent); }
+  .acc .accbody { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
+  .acc.open .accbody { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .3s ease-out .08s; }
+  .acc .accin { min-height:0; overflow:hidden; padding:0 18px; }
+  .acc.open .accin { padding-bottom:18px; }
+  .acc { transition:box-shadow .3s ease-out; }
+  .acc.open { box-shadow:var(--shadow), 0 0 0 2px var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .acc .accbody, .acc .acchead .chv { transition:none; } }
+  /* ---------- MYG membership ---------- */
+  .tring { display:inline-block; padding:3px; border-radius:999px; background:var(--tg); }
+  .tring > span { display:block; padding:7px 18px; border-radius:999px; background:var(--surface); color:var(--text); font-weight:800; font-size:15px; letter-spacing:.01em; }
+  .tier-basic { --tg:linear-gradient(135deg,#F2F5F7 0%,#8E99A2 38%,#E4E9EC 62%,#6F7A83 100%); }
+  .tier-standard { --tg:linear-gradient(135deg,#D9BFFF 0%,#7B3FE4 40%,#C9A4FF 65%,#5B21B6 100%); }
+  .tier-premium { --tg:linear-gradient(135deg,#FFF1B8 0%,#D79A12 40%,#FFE07A 65%,#A8700A 100%); }
+  .mrow { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+  .mend { text-align:end; }
+  .mdate { font-size:18px; font-weight:800; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+  .mleft { font-size:13px; font-weight:600; color:var(--muted); margin-top:2px; }
+  .mleft.warn { color:var(--warn, #E3B35C); } .mleft.bad { color:var(--bad); }
+  .paynow { margin-top:16px; background:var(--line); color:var(--muted); transition:background-color .35s ease-out, color .35s ease-out, transform .16s ease-out; }
+  .paynow.due { background:linear-gradient(90deg,#17794a,#22a066); color:#fff; }
+  .paynow:not(:disabled):active { transform:scale(.96); background:var(--line2, var(--line)); }
+  .paynow.due:not(:disabled):active { background:linear-gradient(90deg,#126239,#1b8453); }
+  @media (hover:hover) { .paynow:not(.due):hover { background:var(--line2, var(--line)); } .paynow.due:hover { background:linear-gradient(90deg,#17794a,#22a066); } }
+  .qrwrap { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
+  .qrwrap.shown { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .3s ease-out .08s; }
+  .qrin { min-height:0; overflow:hidden; }
+  .qrbox { margin-top:14px; border-radius:18px; background:var(--field); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden; transition:box-shadow .3s ease-out; }
+  .qrbox.open { box-shadow:inset 0 0 0 2px var(--accent); }
+  .qrhead { display:flex; align-items:center; gap:12px; width:100%; min-height:64px; margin:0; padding:8px 14px 8px 8px; border-radius:18px; background:transparent; color:var(--text); font-size:16px; font-weight:700; text-align:start; }
+  .qrhead img { width:48px; height:48px; border-radius:10px; flex:none; background:#fff; }
+  .qrhead span { flex:1; }
+  .qrhead .chv { width:20px; height:20px; color:var(--muted); transition:transform .4s cubic-bezier(.2,0,0,1); }
+  .qrbox.open .qrhead .chv { transform:rotate(180deg); color:var(--accent); }
+  .qrbody { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
+  .qrbox.open .qrbody { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .3s ease-out .08s; }
+  .qrmore { min-height:0; overflow:hidden; padding:0 14px; }
+  .qrbox.open .qrmore { padding-bottom:16px; }
+  .qrbig { display:block; width:100%; max-width:320px; margin:0 auto; border-radius:16px; background:#080808; }
+  .tiers { display:flex; flex-direction:column; gap:10px; }
+  .tierpick { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:56px; margin:0; padding:8px 14px 8px 8px; border-radius:999px; background:transparent; color:var(--text); text-align:start; font-weight:600; font-size:15px; }
+  .tierpick .tring > span { padding:7px 18px; }
+  .periods { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .period { position:relative; display:flex; align-items:center; justify-content:center; min-height:56px; margin:0; padding:10px 4px; border-radius:14px; background:var(--surface); color:var(--text); font-size:14px; font-weight:700; box-shadow:inset 0 0 0 1px var(--line); transition:box-shadow .25s ease-out, background-color .25s ease-out, transform .16s ease-out; }
+  .period[aria-checked="true"] { box-shadow:inset 0 0 0 2px var(--accent); background:var(--accent-bg, var(--surface)); }
+  .period:not(:disabled):active { transform:scale(.96); background:var(--surface); }
+  .period[aria-checked="true"]:not(:disabled):active { background:var(--accent-bg, var(--surface)); }
+  @media (hover:hover) { .period:hover { background:var(--surface); } .period[aria-checked="true"]:hover { background:var(--accent-bg, var(--surface)); } }
+  .pbadge { position:absolute; inset-block-start:-9px; inset-inline-end:-4px; padding:3px 8px; border-radius:999px; background:linear-gradient(90deg,#17794a,#22a066); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap; box-shadow:0 0 0 2px var(--field); pointer-events:none; }
+  .periods { padding-top:8px; }
+  .savewrap { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
+  .savewrap.on { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .3s ease-out .1s; }
+  .savein { min-height:0; overflow:hidden; padding:6px 12px 18px; margin:0 -12px -6px; }
+  .sbub { --tx:50%; position:relative; margin:14px 4px 0; padding:14px 16px 12px; border-radius:26px; text-align:center; color:#0E0E12; background:linear-gradient(180deg,#fff 0%,#F1F2FA 100%); box-shadow:0 1px 0 #fff inset, 0 -6px 12px rgba(80,90,170,.10) inset, 0 8px 18px rgba(20,20,70,.22); transform-origin:var(--tx) 0; }
+  .sbub::before { content:""; position:absolute; inset-block-start:-8px; inset-inline-start:calc(var(--tx) - 9px); width:18px; height:18px; border-radius:4px; background:#fff; transform:rotate(45deg); transition:inset-inline-start .35s cubic-bezier(.2,0,0,1); }
+  .savewrap.on .sbub { animation:sbpop .5s cubic-bezier(.2,.9,.3,1.25) both; }
+  @keyframes sbpop { from { transform:scale(.7); } to { transform:scale(1); } }
+  .sbub .sk { font-size:13px; font-weight:900; letter-spacing:.14em; }
+  .sbub .sv { font-size:34px; line-height:1.1; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .sbub .ss { margin-top:2px; font-size:12px; font-weight:700; color:#5D5F82; }
+  .sstar { position:absolute; width:26px; height:26px; filter:drop-shadow(0 3px 3px rgba(150,100,0,.35)); }
+  .sstar.s1 { inset-block-start:-14px; inset-inline-start:10px; width:34px; height:34px; }
+  .sstar.s2 { inset-block-start:2px; inset-inline-start:-8px; width:18px; height:18px; }
+  .sstar.s3 { inset-block-start:-10px; inset-inline-start:46px; width:16px; height:16px; }
+  @media (prefers-reduced-motion: reduce) { .savewrap, .savewrap.on .sbub, .sbub::before { transition:none; animation:none; } }
+  .amtbox { margin-top:16px; padding:14px 16px; border-radius:16px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); text-align:center; }
+  .amtlab { font-size:13px; font-weight:600; color:var(--muted); }
+  .amt { margin-top:2px; font-size:34px; line-height:1.15; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .amtsave { min-height:18px; margin-top:2px; font-size:13px; font-weight:700; color:var(--okc, #17794a); }
+  @media (prefers-reduced-motion: reduce) { .period { transition:none; } }
+  .tierpick .cur { font-size:12px; font-weight:700; color:var(--muted); }
+  .tierpick .pr { font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .tierpick .tring { opacity:.55; transform:scale(.97); transition:opacity .25s ease-out, transform .25s ease-out; }
+  .tierpick[aria-checked="true"] .tring { opacity:1; transform:none; box-shadow:0 0 0 2px var(--surface), 0 0 0 4px color-mix(in srgb, var(--text) 18%, transparent); }
+  .tierpick:not(:disabled):active { background:transparent; transform:scale(.97); }
+  @media (hover:hover) { .tierpick:hover { background:transparent; } .tierpick:hover .tring { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .qrwrap, .qrbody, .qrhead .chv, .paynow, .tierpick .tring { transition:none; } }
   .seg { display:flex; gap:4px; margin-top:8px; padding:4px; background:var(--field); border-radius:16px; box-shadow:inset 0 0 0 1px var(--line); }
   .seg button { margin:0; flex:1; min-height:44px; border-radius:12px; background:transparent; color:var(--text); border:0; font-size:15px; font-weight:600; }
   .seg button[aria-pressed="true"] { background:var(--ink); color:var(--paper); outline:2px solid var(--accent); outline-offset:2px; }
@@ -402,6 +483,7 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-star4" viewBox="0 0 24 24"><defs><linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE97A"/><stop offset="1" stop-color="#E5A100"/></linearGradient></defs><path d="M12 1c.9 6.2 4.8 10.100 11 11-6.200.9-10.100 4.800-11 11-.9-6.200-4.800-10.100-11-11C7.200 11.100 11.100 7.200 12 1z" style="fill:url(#gStar);stroke:none"/></symbol>
   <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.9 3.7"/><path d="M6.6 6.7A16.600 16.600 0 0 0 2 12s3.6 7 10 7c1.8 0 3.400-.5 4.800-1.200"/><path d="M9.900 9.900a3 3 0 0 0 4.200 4.200"/><path d="m3 3 18 18"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 </svg>
@@ -443,7 +525,6 @@
   <div id="homeView" class="hidden">
     <div class="top">
       <div><h1 id="title">Red list</h1><p class="sub" id="count" style="margin:0"></p></div>
-      <button class="ghost" id="logout" type="button">Log out</button>
     </div>
 
     <div id="redView"><div id="list"></div></div>
@@ -565,34 +646,72 @@
 
     <div id="aboutView" class="hidden">
       <button class="ghost" data-back="more" type="button">‹ More</button>
-      <div class="card">
-        <h2>Your account</h2>
+      <div class="card acc">
+        <button type="button" class="acchead" aria-expanded="false"><h2>Your account</h2><svg class="ic chv"><use href="#i-down"/></svg></button>
+        <div class="accbody" inert><div class="accin">
         <div class="meta">Signed in with</div>
         <div id="aboutEmail" style="font-weight:600; word-break:break-all"></div>
         <div class="meta" style="margin-top:12px">Role</div>
         <div><span class="chip" id="aboutRole"></span></div>
         <div class="meta" id="aboutAccess" style="margin-top:12px"></div>
+        </div></div>
       </div>
-      <div class="card hidden" id="posterCard">
-        <h2>QR poster</h2>
+      <div class="card acc hidden" id="membCard">
+        <button type="button" class="acchead" aria-expanded="false"><h2>MYG Membership</h2><svg class="ic chv"><use href="#i-down"/></svg></button>
+        <div class="accbody" inert><div class="accin">
+          <div class="mrow">
+            <div><div class="meta" style="margin:0 0 6px">Your plan</div><span class="tring" id="mPlanRing"><span id="mPlanName">-</span></span></div>
+            <div class="mend"><div class="meta" style="margin:0 0 6px" id="mEndLab">Ends on</div><div class="mdate" id="mEnd">-</div><div class="mleft" id="mLeft"></div></div>
+          </div>
+          <button type="button" class="paynow" id="payNow" aria-expanded="false">Pay now</button>
+          <div class="qrwrap" id="qrWrap">
+            <div class="qrin">
+              <div class="qrbox" id="qrBox">
+                <button type="button" class="qrhead" id="qrHead" aria-expanded="false"><img src="myg-pay-qr-thumb.png" alt="" width="48" height="48"><span>Pay by QR</span><svg class="ic chv"><use href="#i-down"/></svg></button>
+                <div class="qrbody" inert><div class="qrmore">
+                  <img class="qrbig" src="myg-pay-qr.png" alt="Payment QR code for MYG">
+                  <div class="meta" style="margin:14px 0 8px">Choose your plan</div>
+                  <div class="tiers" id="tiers" role="radiogroup" aria-label="Choose your plan"></div>
+                  <div class="meta" style="margin:18px 0 12px">Pay for</div>
+                  <div class="periods" id="periods" role="radiogroup" aria-label="Billing period"></div>
+                  <div class="savewrap" id="saveWrap"><div class="savein"><div class="sbub" id="sBub">
+                    <svg class="sstar s1" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star4"/></svg><svg class="sstar s2" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star4"/></svg><svg class="sstar s3" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star4"/></svg>
+                    <div class="sk">SAVE</div><div class="sv" id="sVal">-</div><div class="ss" id="sSub"></div></div></div></div>
+                  <div class="amtbox"><div class="amtlab" id="amtLab">Amount to pay</div><div class="amt" id="amt">-</div></div>
+                  <div class="meta" id="tierNote" style="margin-top:12px">Pay with the QR above, then send us the payment screenshot.</div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="card acc hidden" id="posterCard">
+        <button type="button" class="acchead" aria-expanded="false"><h2>QR poster</h2><svg class="ic chv"><use href="#i-down"/></svg></button>
+        <div class="accbody" inert><div class="accin">
         <div class="meta">The poster QR holds a secret code, so only people at the gym can try PINs. Show it from Check-in, or copy the link.</div>
         <button class="ghost" id="copyPosterLink" type="button">Copy poster link</button>
         <button class="ghost" id="rotatePoster" type="button">Make a new QR code</button>
         <div class="meta" id="posterNote" style="word-break:break-all"></div>
+        </div></div>
       </div>
-      <div class="card">
-        <h2>Appearance</h2>
+      <div class="card acc">
+        <button type="button" class="acchead" aria-expanded="false"><h2>Appearance</h2><svg class="ic chv"><use href="#i-down"/></svg></button>
+        <div class="accbody" inert><div class="accin">
         <div class="meta">Auto follows your phone's setting.</div>
         <div class="seg" id="themeSeg" role="group" aria-label="Appearance">
           <button type="button" data-theme-pick="auto" aria-pressed="false">Auto</button>
           <button type="button" data-theme-pick="light" aria-pressed="false">Light</button>
           <button type="button" data-theme-pick="dark" aria-pressed="false">Dark</button>
         </div>
+        </div></div>
       </div>
-      <div class="card">
-        <h2>MYG: Manage Your Gym</h2>
+      <div class="card acc">
+        <button type="button" class="acchead" aria-expanded="false"><h2>MYG: Manage Your Gym</h2><svg class="ic chv"><use href="#i-down"/></svg></button>
+        <div class="accbody" inert><div class="accin">
         <div class="meta">Member retention app. Tracks who is slipping away, who is due to renew, and who checked in.</div>
+        </div></div>
       </div>
+      <button class="ghost" id="logout" type="button" style="margin-top:4px">Log out</button>
     </div>
 
     <div id="addView" class="hidden">
@@ -2074,6 +2193,120 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   }
   if (reducedMotion()) splashRender.still(); else splashRender.play();
 
+  // ---- MYG membership (owner only) ----
+  const MYG_PLANS = {   // put a price in (a number of rupees) to show it beside the plan, or leave null
+    basic:    { name: "Basic",    price: null },
+    standard: { name: "Standard", price: null },
+    premium:  { name: "Premium",  price: null }
+  };
+  const MYG_WARN_DAYS = 7;   // Pay now turns green when this many days or fewer are left
+  // Amount in rupees for each plan and billing period (prices exclude GST). Edit here when prices change.
+  const MYG_PRICES = {
+    basic:    { monthly: 2999, quarterly: 16500, yearly: 30000 },
+    standard: { monthly: 3999, quarterly: 20999, yearly: 39999 },
+    premium:  { monthly: 4999, quarterly: 24990, yearly: 49990 }
+  };
+  const MYG_PERIODS = {
+    monthly:   { name: "Monthly",   months: 1,  badge: "" },
+    quarterly: { name: "Quarterly", months: 6,  badge: "Free 1 month" },   // months = how many monthly payments it replaces (used for the savings figure)
+    yearly:    { name: "Yearly",    months: 12, badge: "Free 2 months" }
+  };
+  let mPlan = null, mPick = null, mPer = "monthly", shownAmt = null, amtTimer = 0;
+  const inr = n => "\u20B9" + Number(n).toLocaleString("en-IN");
+  function istToday() { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }); }
+  function daysUntil(iso) { return Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(istToday() + "T00:00:00Z")) / 864e5); }
+  function setAmount() {
+    const p = MYG_PRICES[mPick] && MYG_PRICES[mPick][mPer]; if (p == null) return;
+    const label = MYG_PLANS[mPick].name + " \u00B7 " + MYG_PERIODS[mPer].name;
+    $("amtLab").textContent = "Amount to pay \u00B7 " + label;
+    const save = MYG_PRICES[mPick].monthly * MYG_PERIODS[mPer].months - p;
+    $("saveWrap").classList.toggle("on", save > 0);
+    if (save > 0) {
+      $("sBub").style.setProperty("--tx", mPer === "yearly" ? "83.3%" : "50%");
+      $("sVal").textContent = inr(save);
+      $("sSub").textContent = "compared with paying monthly";
+    }
+    clearInterval(amtTimer);
+    const from = shownAmt == null || reducedMotion() ? p : shownAmt, t0 = performance.now();
+    if (from === p) { $("amt").textContent = inr(p); shownAmt = p; return; }
+    amtTimer = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / 380), e = 1 - Math.pow(1 - k, 3);
+      shownAmt = Math.round(from + (p - from) * e); $("amt").textContent = inr(shownAmt);
+      if (k >= 1) { clearInterval(amtTimer); shownAmt = p; }
+    }, 16);
+  }
+  function drawPeriods() {
+    const box = $("periods"); box.replaceChildren();
+    for (const k of Object.keys(MYG_PERIODS)) {
+      const d = MYG_PERIODS[k];
+      const b = el("button", "period", d.name); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", mPer === k ? "true" : "false");
+      if (d.badge) b.append(el("span", "pbadge", d.badge));
+      b.addEventListener("click", () => {
+        mPer = k; box.querySelectorAll(".period").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false")); setAmount();
+      });
+      box.append(b);
+    }
+  }
+  function drawTiers() {
+    const box = $("tiers"); box.replaceChildren();
+    for (const k of Object.keys(MYG_PLANS)) {
+      const p = MYG_PLANS[k];
+      const b = el("button", "tierpick"); b.type = "button"; b.setAttribute("role", "radio"); b.dataset.plan = k;
+      b.setAttribute("aria-checked", mPick === k ? "true" : "false");
+      const ring = el("span", "tring tier-" + k); ring.append(el("span", "", p.name));
+      b.append(ring, el("span", "cur", mPlan === k ? "Current plan" : ""));
+      b.addEventListener("click", () => {
+        mPick = k;
+        box.querySelectorAll(".tierpick").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+        setAmount();
+      });
+      box.append(b);
+    }
+  }
+  async function loadMembership() {
+    const card = $("membCard");
+    card.classList.add("hidden");
+    if (!isOwner) return;
+    let r;
+    try { r = await db.from("myg_membership").select("plan, expires_on").eq("id", 1).maybeSingle(); } catch (e) { return; }
+    const row = r && r.data;
+    if (!row || !MYG_PLANS[row.plan]) return;
+    mPlan = row.plan; if (!mPick) mPick = row.plan;
+    $("mPlanRing").className = "tring tier-" + row.plan;
+    $("mPlanName").textContent = MYG_PLANS[row.plan].name;
+    const d = daysUntil(row.expires_on), expired = d < 0;
+    $("mEndLab").textContent = expired ? "Ended on" : "Ends on";
+    $("mEnd").textContent = fmtDate(row.expires_on);
+    const left = $("mLeft");
+    left.textContent = expired ? "Expired " + (-d) + (d === -1 ? " day ago" : " days ago") : d === 0 ? "Ends today" : d === 1 ? "1 day left" : d + " days left";
+    left.className = "mleft" + (expired ? " bad" : d <= MYG_WARN_DAYS ? " warn" : "");
+    $("payNow").classList.toggle("due", d <= MYG_WARN_DAYS);
+    drawTiers(); drawPeriods(); setAmount();
+    card.classList.remove("hidden");
+  }
+  $("payNow").addEventListener("click", () => {
+    const show = !$("qrWrap").classList.contains("shown");
+    $("qrWrap").classList.toggle("shown", show);
+    $("payNow").setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) setTimeout(() => $("qrBox").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" }), 200);
+    else { $("qrBox").classList.remove("open"); $("qrHead").setAttribute("aria-expanded", "false"); $("qrBox").querySelector(".qrbody").setAttribute("inert", ""); }
+  });
+  $("qrHead").addEventListener("click", () => {
+    const open = !$("qrBox").classList.contains("open");
+    $("qrBox").classList.toggle("open", open); $("qrHead").setAttribute("aria-expanded", open ? "true" : "false");
+    const b = $("qrBox").querySelector(".qrbody"); if (open) b.removeAttribute("inert"); else b.setAttribute("inert", "");
+    if (open) setTimeout(() => $("qrBox").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" }), 250);
+  });
+
+  // ---- About cards: tap a heading to stretch the card open ----
+  document.querySelectorAll("#aboutView .acc").forEach(c => {
+    const h = c.querySelector(".acchead"), body = c.querySelector(".accbody");
+    h.addEventListener("click", () => {
+      const open = !c.classList.contains("open");
+      c.classList.toggle("open", open); h.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) body.removeAttribute("inert"); else body.setAttribute("inert", "");
+    });
+  });
   // ---- gliding tab pill ----
   function movePill(instant) {
     const nav = $("nav"), pill = $("navPill"), b = nav.querySelector("button.active");
@@ -2195,6 +2428,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       ? "Full access: members, check-ins, money, reports, freezing and cancelling, payment corrections, PINs and staff accounts."
       : "Can do: check members in, add and renew members, red list, renewals, alerts, and fix a member's name or phone. Money, reports, PINs and staff accounts are owner only.";
     $("posterCard").classList.toggle("hidden", !isOwner);
+    loadMembership();
     currentUser = user;
     hideSplash();
     $("loginView").classList.add("hidden");
