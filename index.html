@@ -358,10 +358,10 @@
   .acc { padding:0; overflow:hidden; }
   .acc .acchead { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:64px; margin:0; padding:18px; border-radius:20px; background:transparent; color:var(--text); text-align:start; }
   .acc .acchead h2 { margin:0; }
-  .acc .acchead .chv { width:20px; height:20px; color:var(--muted); transition:transform .4s cubic-bezier(.2,0,0,1); }
-  .acc.open .acchead .chv { transform:rotate(180deg); color:var(--accent); }
-  .acc .accbody { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
-  .acc.open .accbody { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .3s ease-out .08s; }
+  .acc .acchead .chv { width:20px; height:20px; color:var(--muted); transition:transform .15s cubic-bezier(.2,0,0,1); }
+  .acc.open .acchead .chv { transform:rotate(180deg); color:var(--accent); transition-duration:.25s; }
+  .acc .accbody { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .15s cubic-bezier(.2,0,0,1), opacity .12s ease-out; }
+  .acc.open .accbody { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .25s cubic-bezier(.2,0,0,1), opacity .2s ease-out; }
   .acc .accin { min-height:0; overflow:hidden; padding:0 18px; }
   .acc.open .accin { padding-bottom:18px; }
   .acc { transition:box-shadow .3s ease-out; }
@@ -383,18 +383,18 @@
   .paynow:not(:disabled):active { transform:scale(.96); background:var(--line2, var(--line)); }
   .paynow.due:not(:disabled):active { background:linear-gradient(90deg,#126239,#1b8453); }
   @media (hover:hover) { .paynow:not(.due):hover { background:var(--line2, var(--line)); } .paynow.due:hover { background:linear-gradient(90deg,#17794a,#22a066); } }
-  .qrwrap { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
-  .qrwrap.shown { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .4s cubic-bezier(.2,0,0,1), opacity .3s ease-out .08s; }
+  .qrwrap { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .15s cubic-bezier(.2,0,0,1), opacity .12s ease-out; }
+  .qrwrap.shown { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .25s cubic-bezier(.2,0,0,1), opacity .2s ease-out; }
   .qrin { min-height:0; overflow:hidden; }
   .qrbox { margin-top:14px; border-radius:18px; background:var(--field); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden; transition:box-shadow .3s ease-out; }
   .qrbox.open { box-shadow:inset 0 0 0 2px var(--accent); }
   .qrhead { display:flex; align-items:center; gap:12px; width:100%; min-height:64px; margin:0; padding:8px 14px 8px 8px; border-radius:18px; background:transparent; color:var(--text); font-size:16px; font-weight:700; text-align:start; }
   .qrhead img { width:48px; height:48px; border-radius:10px; flex:none; background:#fff; }
   .qrhead span { flex:1; }
-  .qrhead .chv { width:20px; height:20px; color:var(--muted); transition:transform .4s cubic-bezier(.2,0,0,1); }
-  .qrbox.open .qrhead .chv { transform:rotate(180deg); color:var(--accent); }
-  .qrbody { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
-  .qrbox.open .qrbody { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .3s ease-out .08s; }
+  .qrhead .chv { width:20px; height:20px; color:var(--muted); transition:transform .15s cubic-bezier(.2,0,0,1); }
+  .qrbox.open .qrhead .chv { transform:rotate(180deg); color:var(--accent); transition-duration:.25s; }
+  .qrbody { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .15s cubic-bezier(.2,0,0,1), opacity .12s ease-out; }
+  .qrbox.open .qrbody { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .25s cubic-bezier(.2,0,0,1), opacity .2s ease-out; }
   .qrmore { min-height:0; overflow:hidden; padding:0 14px; }
   .qrbox.open .qrmore { padding-bottom:16px; }
   .qrbig { display:block; width:100%; max-width:320px; margin:0 auto; border-radius:16px; background:#080808; }
@@ -409,8 +409,8 @@
   @media (hover:hover) { .period:hover { background:var(--surface); } .period[aria-checked="true"]:hover { background:var(--accent-bg, var(--surface)); } }
   .pbadge { position:absolute; inset-block-start:-9px; inset-inline-end:-4px; padding:3px 8px; border-radius:999px; background:linear-gradient(90deg,#17794a,#22a066); color:#fff; font-size:10.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap; box-shadow:0 0 0 2px var(--field); pointer-events:none; }
   .periods { padding-top:8px; }
-  .savewrap { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .25s ease-out; }
-  .savewrap.on { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .45s cubic-bezier(.2,0,0,1), opacity .3s ease-out .1s; }
+  .savewrap { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .15s cubic-bezier(.2,0,0,1), opacity .12s ease-out; }
+  .savewrap.on { grid-template-rows:1fr; opacity:1; transition:grid-template-rows .25s cubic-bezier(.2,0,0,1), opacity .2s ease-out; }
   .savein { min-height:0; overflow:hidden; padding:6px 12px 18px; margin:0 -12px -6px; }
   .sbub { --tx:50%; position:relative; margin:14px 4px 0; padding:14px 16px 12px; border-radius:26px; text-align:center; color:#0E0E12; background:linear-gradient(180deg,#fff 0%,#F1F2FA 100%); box-shadow:0 1px 0 #fff inset, 0 -6px 12px rgba(80,90,170,.10) inset, 0 8px 18px rgba(20,20,70,.22); transform-origin:var(--tx) 0; }
   .sbub::before { content:""; position:absolute; inset-block-start:-8px; inset-inline-start:calc(var(--tx) - 9px); width:18px; height:18px; border-radius:4px; background:#fff; transform:rotate(45deg); transition:inset-inline-start .35s cubic-bezier(.2,0,0,1); }
@@ -2316,6 +2316,14 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       if (open) body.removeAttribute("inert"); else body.setAttribute("inert", "");
     });
   });
+  // ---- About: cards start closed every time you come back ----
+  function resetAbout() {
+    document.querySelectorAll("#aboutView .acc.open").forEach(c => {
+      c.classList.remove("open"); c.querySelector(".acchead").setAttribute("aria-expanded", "false"); c.querySelector(".accbody").setAttribute("inert", "");
+    });
+    $("qrWrap").classList.remove("shown"); $("payNow").setAttribute("aria-expanded", "false");
+    $("qrBox").classList.remove("open"); $("qrHead").setAttribute("aria-expanded", "false"); $("qrBox").querySelector(".qrbody").setAttribute("inert", "");
+  }
   // ---- gliding tab pill ----
   function movePill(instant) {
     const nav = $("nav"), pill = $("navPill"), b = nav.querySelector("button.active");
@@ -2376,6 +2384,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     currentTab = name;
     for (const [key, t] of Object.entries(TABS)) $(t.view).classList.toggle("hidden", key !== name);
     for (const id of Object.keys(NAV)) $(id).classList.toggle("active", id === TABS[name].tab);
+    if (name !== "about") resetAbout();
     movePill(false);
     if (name === "more") glideMore();
     $("title").textContent = TABS[name].title;
@@ -3822,7 +3831,29 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     $("loginGo").textContent = m === "reset" ? "Send reset link" : m === "newpw" ? "Save new password" : "Log in";
     $("forgotBtn").textContent = m === "reset" ? "Back to log in" : "Forgot password?";
     $("forgotBtn").classList.toggle("hidden", m === "newpw");
+    $("loginGo").disabled = false; clearInterval(resetTimer);
+    if (m === "reset") tickReset();
     say("");
+  }
+  // one reset email per 60 seconds
+  const RESET_GAP = 60;
+  let resetTimer = 0;
+  function resetWait() {
+    let t = 0; try { t = +localStorage.getItem("mygResetAt") || 0; } catch (e) {}
+    return Math.max(0, Math.ceil(RESET_GAP - (Date.now() - t) / 1000));
+  }
+  function tickReset() {
+    clearInterval(resetTimer);
+    const go = $("loginGo");
+    const paint = () => {
+      if (loginMode !== "reset") { go.disabled = false; return; }
+      const w = resetWait();
+      go.disabled = w > 0;
+      go.textContent = w > 0 ? "Send again in " + w + "s" : "Send reset link";
+      if (w <= 0) clearInterval(resetTimer);
+    };
+    paint();
+    if (resetWait() > 0) resetTimer = setInterval(paint, 500);
   }
   $("forgotBtn").addEventListener("click", () => setLoginMode(loginMode === "reset" ? "login" : "reset"));
   function showRecovery() { setLoginMode("newpw"); showLogin(); }
@@ -3830,11 +3861,14 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     e.preventDefault();
     if (loginMode === "reset") {
       const em = $("email").value.trim(); if (!em) return say("Type your email first.", "err");
+      if (resetWait() > 0) return;
       say("Sending...");
       try {
         const { error } = await db.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
         if (error) return say(error.status === 429 ? "Please wait a minute and try again." : error.message, "err");
         say("If this email has an account, a reset link is on its way. Check your inbox and spam.", "ok");
+        try { localStorage.setItem("mygResetAt", String(Date.now())); } catch (e) {}
+        tickReset();
       } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
       return;
     }
