@@ -23,7 +23,18 @@
   input { width:100%; min-height:68px; padding:12px; border-radius:18px; border:0; background:var(--field); box-shadow:inset 0 0 0 1px var(--line);
           color:var(--text); font-size:20px; font-family:inherit; letter-spacing:1px; }
   input:focus-visible { outline:0; box-shadow:inset 0 0 0 2px var(--accent); }
-  #pin { font-family:"Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric:slashed-zero tabular-nums; font-feature-settings:"zero" 1; }
+  .ob input { font-family:"Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric:slashed-zero tabular-nums; font-feature-settings:"zero" 1; }
+  .otp { position:relative; display:flex; justify-content:center; gap:10px; margin-top:8px; }
+  .ob { position:relative; flex:0 1 64px; aspect-ratio:64 / 76; min-width:0; }
+  .ob input { width:100%; height:100%; min-height:0; margin:0; padding:0; text-align:center; font-size:30px; font-weight:700; letter-spacing:0; border-radius:16px; }
+  .ob input:focus-visible { box-shadow:inset 0 0 0 2px var(--accent); }
+  .ob svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .ob rect { fill:none; stroke:var(--accent); stroke-width:3; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; }
+  .otp.bad .ob rect { stroke:var(--bad); stroke-dasharray:none; stroke-dashoffset:0; }
+  .seal { position:absolute; left:50%; top:50%; width:76px; height:76px; margin:-38px 0 0 -38px; border-radius:50%; background:rgba(34,197,94,.14); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; }
+  .seal svg { width:62%; height:62%; fill:none; stroke:#22c55e; stroke-linecap:round; stroke-linejoin:round; }
+  .seal .sring { stroke-width:3; stroke-dasharray:151; stroke-dashoffset:151; }
+  .seal .stick { stroke-width:4; stroke-dasharray:44; stroke-dashoffset:44; }
   button { -webkit-tap-highlight-color:transparent; }
   button { width:100%; min-height:60px; margin-top:20px; padding:14px; border:0; border-radius:18px; background:var(--btn-bg, var(--ink)); color:var(--paper); font-family:inherit; font-size:18px; font-weight:700; }
   button:active { background:var(--press); transform:scale(.985); }
@@ -41,14 +52,16 @@
   :root[data-theme="dark"] { --okbg:#17372E; --badbg:#35202A; --warnbg:#33291A; --warnc:#E3B35C; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"]) { --okbg:#17372E; --badbg:#35202A; --warnbg:#33291A; --warnc:#E3B35C; } }
   .result { text-align:center; }
-  .badge { width:112px; height:112px; margin:6px auto 14px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--okbg); animation:pop .45s cubic-bezier(.2,.9,.3,1.3); transition:width .5s, height .5s, margin .5s; }
+  .badge { width:112px; height:112px; margin:6px auto 14px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--okbg); animation:pop .45s cubic-bezier(.2,.9,.3,1.3), glow .9s .6s ease-out; transition:width .5s, height .5s, margin .5s; }
   .badge svg { width:64%; height:64%; }
   .badge.bad { background:var(--badbg); }
   .badge .ring, .badge .mark { fill:none; stroke-linecap:round; stroke-linejoin:round; }
-  .badge .ring { stroke:var(--okc); stroke-width:3; stroke-dasharray:151; stroke-dashoffset:151; animation:draw .6s .1s cubic-bezier(.2,.8,.2,1) forwards; }
-  .badge .mark { stroke:var(--okc); stroke-width:4; stroke-dasharray:44; stroke-dashoffset:44; animation:draw .4s .55s cubic-bezier(.2,.8,.2,1) forwards; }
+  .badge .ring { stroke:#22c55e; stroke-width:3; stroke-dasharray:151; stroke-dashoffset:151; animation:draw .6s .1s cubic-bezier(.2,.8,.2,1) forwards; }
+  .badge .mark { stroke:#22c55e; stroke-width:4; stroke-dasharray:44; stroke-dashoffset:44; animation:draw .4s .55s cubic-bezier(.2,.8,.2,1) forwards; }
   .badge.bad .ring, .badge.bad .mark { stroke:var(--bad); }
   .badge.small { width:64px; height:64px; margin:0 auto 10px; }
+  @keyframes glow { 0% { box-shadow:0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow:0 0 0 26px rgba(34,197,94,0); } }
+  .badge.bad { animation:pop .45s cubic-bezier(.2,.9,.3,1.3); }
   @keyframes pop { 0% { transform:scale(.5); opacity:0; } 100% { transform:scale(1); opacity:1; } }
   .result h2 { font-size:26px; font-weight:800; letter-spacing:-.02em; margin:0 0 4px; }
   .result .sub2 { color:var(--muted); font-size:16px; margin:0; }
@@ -98,9 +111,14 @@
     <h1>MYG check-in</h1>
     <p class="sub">Enter your 4-digit PIN. You only need to do this once on this phone.</p>
     <form id="form" novalidate>
-      <label for="pin">Your PIN</label>
-      <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" style="font-size:32px; text-align:center; letter-spacing:10px">
-      <button id="go" type="submit">Check in</button>
+      <label for="p1">Your PIN</label>
+      <div class="otp" id="otp" role="group" aria-label="4-digit PIN">
+        <div class="ob"><input id="p1" type="password" inputmode="numeric" autocomplete="one-time-code" aria-label="PIN digit 1"><svg viewBox="0 0 64 76" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="73" rx="15" pathLength="1"/></svg></div>
+        <div class="ob"><input type="password" inputmode="numeric" autocomplete="off" aria-label="PIN digit 2"><svg viewBox="0 0 64 76" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="73" rx="15" pathLength="1"/></svg></div>
+        <div class="ob"><input type="password" inputmode="numeric" autocomplete="off" aria-label="PIN digit 3"><svg viewBox="0 0 64 76" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="73" rx="15" pathLength="1"/></svg></div>
+        <div class="ob"><input type="password" inputmode="numeric" autocomplete="off" aria-label="PIN digit 4"><svg viewBox="0 0 64 76" aria-hidden="true"><rect x="1.5" y="1.5" width="61" height="73" rx="15" pathLength="1"/></svg></div>
+        <div class="seal" id="seal" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="sring" cx="26" cy="26" r="24"/><path class="stick" d="M15 27l8 8 14-16"/></svg></div>
+      </div>
     </form>
     <div id="msg" aria-live="polite"></div>
   </div>
@@ -148,7 +166,7 @@
     b.addEventListener("click", async () => {
       const d = getDev(); setDev("");
       if (d) { try { await db.rpc("forget_device", { p_device: d }); } catch (e) {} }
-      $("resultCard").replaceChildren(); view("pinCard"); $("pin").focus();
+      $("resultCard").replaceChildren(); resetPin(); view("pinCard"); focusPin();
     });
     return b;
   }
@@ -353,20 +371,69 @@
     problem(r);
   }
 
-  $("form").addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!/^\d{4}$/.test($("pin").value)) return show("Check your PIN", "Your PIN is 4 digits.", "err");
-    $("go").disabled = true; show("Checking...", "", "note");
-    let res;
-    try { res = await db.rpc("self_check_in", { p_pin: $("pin").value, p_token: token }); }
-    catch (err) { res = { error: err }; }
-    $("go").disabled = false;
-    $("pin").value = "";
-    if (res.error) return show("No connection", "Please try again, or see the front desk.", "err");
+  // ---- PIN boxes: auto-check at 4 digits, trace each border, merge into one, seal with a green tick ----
+  const OB = [...document.querySelectorAll("#otp .ob")];
+  const boxes = OB.map(w => w.querySelector("input"));
+  const pinValue = () => boxes.map(b => b.value).join("");
+  const anim = (el, frames, opt) => reduced ? Promise.resolve() : el.animate(frames, Object.assign({ fill: "forwards" }, opt)).finished.catch(() => {});
+  function resetPin() {
+    $("otp").classList.remove("bad");
+    [...OB, $("otp"), $("seal"), ...document.querySelectorAll("#otp .ob rect, #seal .sring, #seal .stick")].forEach(x => x.getAnimations().forEach(a => a.cancel()));
+    boxes.forEach(b => { b.value = ""; b.readOnly = false; });
+    $("seal").style.opacity = "0";
+  }
+  function focusPin() { const i = boxes.findIndex(b => !b.value); boxes[i < 0 ? 3 : i].focus(); }
+  const traceBorders = () => Promise.all(OB.map((w, i) => anim(w.querySelector("rect"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, delay: i * 80, easing: "cubic-bezier(.4,0,.2,1)" })));
+  async function mergeAndSeal() {
+    const row = $("otp").getBoundingClientRect(), cx = row.left + row.width / 2;
+    const merge = OB.map(w => { const r = w.getBoundingClientRect(); const dx = cx - (r.left + r.width / 2);
+      return anim(w, [{ transform: "none", opacity: 1 }, { transform: "translateX(" + dx + "px) scale(.5)", opacity: 0 }], { duration: 380, easing: "cubic-bezier(.5,0,.2,1)" }); });
+    $("seal").style.opacity = "1";
+    const sealIn = anim($("seal"), [{ transform: "scale(.4)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: .6 }, { transform: "scale(1)", opacity: 1 }], { duration: 450, delay: 250, easing: "ease-out" });
+    const ring = anim($("seal").querySelector(".sring"), [{ strokeDashoffset: 151 }, { strokeDashoffset: 0 }], { duration: 400, delay: 300, easing: "cubic-bezier(.2,.8,.2,1)" });
+    const tick = anim($("seal").querySelector(".stick"), [{ strokeDashoffset: 44 }, { strokeDashoffset: 0 }], { duration: 300, delay: 580, easing: "cubic-bezier(.2,.8,.2,1)" });
+    const glow = anim($("seal"), [{ boxShadow: "0 0 0 0 rgba(34,197,94,.55)" }, { boxShadow: "0 0 0 28px rgba(34,197,94,0)" }], { duration: 700, delay: 650, easing: "ease-out" });
+    await Promise.all([...merge, sealIn, ring, tick, glow]);
+  }
+  async function failPin() {
+    $("otp").classList.add("bad");
+    await anim($("otp"), [{ transform: "translateX(0)" }, { transform: "translateX(-9px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-5px)" }, { transform: "translateX(0)" }], { duration: 350 });
+    resetPin(); focusPin();
+  }
+  let busy = false;
+  async function submitPin() {
+    if (busy || !/^\d{4}$/.test(pinValue())) return;
+    busy = true; show("", "", ""); const pin = pinValue();
+    boxes.forEach(b => { b.readOnly = true; }); if (document.activeElement) document.activeElement.blur();
+    const rpc = (async () => { try { return await db.rpc("self_check_in", { p_pin: pin, p_token: token }); } catch (err) { return { error: err }; } })();
+    await traceBorders();
+    const res = await rpc;
+    if (res.error) { await failPin(); busy = false; return show("No connection", "Please try again, or see the front desk.", "err"); }
     const r = res.data || {};
-    if (r.status === "ok") { if (r.device) setDev(r.device); return showResult(r); }
-    problem(r);
+    if (r.status === "ok") {
+      if (r.device) setDev(r.device);
+      await mergeAndSeal(); resetPin(); busy = false; return showResult(r);
+    }
+    await failPin(); busy = false; problem(r);
+  }
+  boxes.forEach((b, i) => {
+    b.addEventListener("input", () => {
+      b.value = b.value.replace(/\D/g, "").slice(-1);
+      if (b.value && i < 3) boxes[i + 1].focus();
+      if (pinValue().length === 4) submitPin();
+    });
+    b.addEventListener("keydown", e => {
+      if (e.key === "Backspace" && !b.value && i > 0) { e.preventDefault(); boxes[i - 1].value = ""; boxes[i - 1].focus(); }
+      else if (e.key === "ArrowLeft" && i > 0) boxes[i - 1].focus();
+      else if (e.key === "ArrowRight" && i < 3) boxes[i + 1].focus();
+    });
+    b.addEventListener("focus", () => { try { b.select(); } catch (e) {} });
+    b.addEventListener("paste", e => {
+      const t = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\D/g, "").slice(0, 4);
+      if (!t) return; e.preventDefault(); [...t].forEach((c, k) => { boxes[k].value = c; }); focusPin(); if (pinValue().length === 4) submitPin();
+    });
   });
+  $("form").addEventListener("submit", e => { e.preventDefault(); if (pinValue().length === 4) submitPin(); else show("Check your PIN", "Your PIN is 4 digits.", "err"); });
 
   init();
 </script>
