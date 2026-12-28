@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MYG - Manage Your Gym</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#F4F3FB">
+<meta name="theme-color" content="#0B0B0D">
 <script>try{var __t=localStorage.getItem("gymTheme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1989,7 +1989,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
 
   // ---- opening animation: "The Lock-In" ----
   const SPLASH_DURATION = 1800;   // length of the animation in ms
-  const SPLASH_SPEED = 1;         // 1 = normal speed, 0.5 = slow motion
+  const SPLASH_SPEED = 0.55;         // 1 = normal speed, 0.5 = slow motion
   const splashStart = performance.now();
   const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const splashRender = (function () {
