@@ -6,11 +6,11 @@
 <title>MYG - Manage Your Gym</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0B0B0D">
-<script>try{var __t=localStorage.getItem("gymTheme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t;}catch(e){}</script>
+<script>window.__rec={recovery:/type=recovery/.test(location.hash),err:(location.hash.match(/error_description=([^&]+)/)||[])[1]||""};try{var __t=localStorage.getItem("gymTheme");if(__t==="light"||__t==="dark")document.documentElement.dataset.theme=__t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@900&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@900&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@900&family=Roboto+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@900&family=Roboto+Mono:wght@500;700&display=swap"></noscript>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -36,7 +36,7 @@
   h1 { font-family:var(--head); font-size:28px; line-height:1.1; font-weight:800; letter-spacing:-.02em; margin:0 0 2px; }
   h1, h2 { text-wrap:balance; }
   p.sub, .meta, .t-meta { text-wrap:pretty; }
-  .ago, .days, .pill, .delta, .pinline, .t-amt, .txn .t-meta, .liverow, .chip, .badge { font-variant-numeric:tabular-nums; }
+  .ago, .days, .pill, .delta, .t-amt, .txn .t-meta, .liverow, .chip, .badge { font-variant-numeric:tabular-nums; }
   h2 { font-size:17px; font-weight:700; margin:0; line-height:1.25; letter-spacing:-.01em; }
   p.sub { color:var(--muted); margin:0 0 14px; font-size:14px; }
   label { display:block; font-size:13px; font-weight:600; color:var(--muted); margin:16px 0 6px; }
@@ -52,7 +52,8 @@
   .days { font-family:var(--head); color:var(--bad); background:var(--bad-bg); font-weight:800; font-size:26px; line-height:1; text-align:center; font-variant-numeric:tabular-nums;
           padding:10px 12px 8px; border-radius:16px; min-width:74px; flex-shrink:0; letter-spacing:-.02em; }
   .days.amber { color:var(--warnc); background:var(--warn-bg); }
-  .pinline { font-family:var(--head); font-weight:800; font-size:34px; letter-spacing:.14em; color:var(--accent); margin:6px 0 4px; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .code, .pinline, #newPinCustom, #posterNote { font-family:"Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric:slashed-zero tabular-nums; font-feature-settings:"zero" 1; }
+  .pinline { font-family:"Roboto Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight:700; font-size:30px; letter-spacing:.14em; color:var(--accent); margin:6px 0 4px; line-height:1.1; font-variant-numeric:slashed-zero tabular-nums; }
   .days small { display:block; font-family:var(--font); color:inherit; opacity:.85; font-weight:600; font-size:11px; margin-top:3px; letter-spacing:0; }
   .form { margin-top:14px; border-top:1px solid var(--line); padding-top:2px; }
 
@@ -291,6 +292,12 @@
   #loginView .sheet { background:var(--surface); border-radius:28px 28px 0 0; padding:8px 22px calc(26px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -8px 30px rgba(0,0,0,.12); }
   #loginView .sheet h2 { font-size:20px; margin:18px 0 0; }
   #loginView .sheet label:first-of-type { margin-top:14px; }
+  #loginView .sheet .lmsg { margin:14px 2px 0; min-height:0; font-size:14.5px; font-weight:600; line-height:1.4; }
+  #loginView .sheet .lmsg:empty { display:none; }
+  #loginView .sheet .lmsg + button { margin-top:14px; }
+  #loginView .sheet button.linkbtn { background:transparent; color:var(--muted); min-height:44px; margin-top:6px; font-size:15px; font-weight:600; }
+  #loginView .sheet button.linkbtn:not(:disabled):active { background:transparent; color:var(--text); }
+  @media (hover:hover) { #loginView .sheet button.linkbtn:hover { background:transparent; color:var(--text); } }
   #loginView .sheet button { margin-top:20px; min-height:56px; font-size:17px; }
   :root[data-theme="dark"] #loginView { background:#1B2D3A; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-theme="dark"]) #loginView { background:#1B2D3A; } }
@@ -512,13 +519,15 @@
       <p>Thank you for choosing us. Let's make today a great day at the gym.</p>
     </div>
     <form id="loginForm" class="sheet">
-      <h2>Log in</h2>
-      <label for="email">Email</label>
-      <div class="fld"><svg class="ic lead"><use href="#i-mail"/></svg><input id="email" type="email" autocomplete="username" required></div>
-      <label for="password">Password</label>
+      <h2 id="loginTitle">Log in</h2>
+      <div id="emRow"><label for="email">Email</label>
+      <div class="fld"><svg class="ic lead"><use href="#i-mail"/></svg><input id="email" type="email" autocomplete="username" required></div></div>
+      <div id="pwRow"><label for="password" id="pwLab">Password</label>
       <div class="fld"><svg class="ic lead"><use href="#i-lock"/></svg><input id="password" type="password" autocomplete="current-password" required>
-        <button type="button" class="eye" id="pwEye" aria-label="Show password" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button></div>
-      <button type="submit">Log in</button>
+        <button type="button" class="eye" id="pwEye" aria-label="Show password" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+      <div id="loginMsg" class="lmsg" aria-live="polite"></div>
+      <button type="submit" id="loginGo">Log in</button>
+      <button type="button" class="linkbtn" id="forgotBtn">Forgot password?</button>
     </form>
   </div>
 
@@ -2062,7 +2071,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     ["cancelled",    "Cancelled",    null]
   ];
 
-  function say(t, c) { $("msg").textContent = t; $("msg").className = c || ""; }
+  function say(t, c) { $("msg").textContent = t; $("msg").className = c || ""; const lm = $("loginMsg"); if (lm) { lm.textContent = t; lm.className = "lmsg " + (c || ""); } }
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -3800,8 +3809,47 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     $("pwEye").querySelector("use").setAttribute("href", show ? "#i-eyeoff" : "#i-eye");
     pw.focus();
   });
+  // ---- forgot password / choose a new password ----
+  let loginMode = "login";
+  function setLoginMode(m) {
+    loginMode = m;
+    $("emRow").classList.toggle("hidden", m === "newpw");
+    $("pwRow").classList.toggle("hidden", m === "reset");
+    $("email").required = m !== "newpw"; $("password").required = m !== "reset";
+    $("loginTitle").textContent = m === "reset" ? "Reset password" : m === "newpw" ? "Choose a new password" : "Log in";
+    $("pwLab").textContent = m === "newpw" ? "New password" : "Password";
+    $("password").autocomplete = m === "newpw" ? "new-password" : "current-password";
+    $("loginGo").textContent = m === "reset" ? "Send reset link" : m === "newpw" ? "Save new password" : "Log in";
+    $("forgotBtn").textContent = m === "reset" ? "Back to log in" : "Forgot password?";
+    $("forgotBtn").classList.toggle("hidden", m === "newpw");
+    say("");
+  }
+  $("forgotBtn").addEventListener("click", () => setLoginMode(loginMode === "reset" ? "login" : "reset"));
+  function showRecovery() { setLoginMode("newpw"); showLogin(); }
   $("loginForm").addEventListener("submit", async e => {
     e.preventDefault();
+    if (loginMode === "reset") {
+      const em = $("email").value.trim(); if (!em) return say("Type your email first.", "err");
+      say("Sending...");
+      try {
+        const { error } = await db.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+        if (error) return say(error.status === 429 ? "Please wait a minute and try again." : error.message, "err");
+        say("If this email has an account, a reset link is on its way. Check your inbox and spam.", "ok");
+      } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
+      return;
+    }
+    if (loginMode === "newpw") {
+      const pw = $("password").value;
+      if (pw.length < 8) return say("Use at least 8 characters.", "err");
+      say("Saving...");
+      try {
+        const { data, error } = await db.auth.updateUser({ password: pw });
+        if (error) return say(error.message, "err");
+        $("password").value = ""; setLoginMode("login");
+        await showHome(data.user);
+      } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
+      return;
+    }
     say("Logging in...");
     try {
       const { data, error } = await db.auth.signInWithPassword({
@@ -3829,7 +3877,11 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   (async () => {
     try {
       const { data } = await db.auth.getSession();
-      if (data.session) { await showHome(data.session.user); } else { showLogin(); }
+      const rec = window.__rec || {};
+      if (rec.recovery || rec.err) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+      if (rec.recovery && data.session) { showRecovery(); }
+      else if (data.session) { await showHome(data.session.user); }
+      else { showLogin(); if (rec.err) say("That reset link has expired. Please ask for a new one.", "err"); }
     } catch (err) {
       showLogin();
       say("Could not reach the server. Check your internet.", "err");
