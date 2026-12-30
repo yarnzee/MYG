@@ -91,6 +91,7 @@
   .avbubble::before { content:""; position:absolute; inset-block-start:-7px; inset-inline-end:18px; width:16px; height:16px; background:var(--surface); border-radius:5px 0 0 0; transform:rotate(45deg); }
   .avbubble p { margin:0; }
   .avbubble .avh { font-size:18px; font-weight:800; letter-spacing:-.01em; }
+  .avbubble .avq { margin-top:8px; font-size:15px; line-height:1.4; font-weight:700; }
   .avbubble .avm { margin-top:4px; font-size:14px; line-height:1.45; color:var(--muted); }
   @media (prefers-reduced-motion: reduce) { .avbtn .avatar-svg, .avx.blink { animation:none; } .avbubble { transition:none; } }
 
@@ -310,6 +311,24 @@
   #loginView .sheet { background:var(--surface); border-radius:28px 28px 0 0; padding:8px 22px calc(26px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -8px 30px rgba(0,0,0,.12); }
   #loginView .sheet h2 { font-size:20px; margin:18px 0 0; }
   #loginView .sheet label:first-of-type { margin-top:14px; }
+  #loginView .sheet .checkrow { display:flex; align-items:center; gap:12px; margin:16px 2px 0; font-size:14.5px; font-weight:600; color:var(--text); cursor:pointer; }
+  #loginView .sheet .checkrow a, .legal a, .acc .legal-links a { color:var(--accent); font-weight:700; }
+  #loginView .legal a { color:#fff; text-decoration:underline; }
+  #loginView .legal { margin:14px 4px 0; font-size:12.5px; line-height:1.5; color:rgba(255,255,255,.8); text-align:center; }
+  .acc .legal-links { display:flex; flex-direction:column; gap:10px; margin-top:12px; font-size:15px; }
+  .gate { position:fixed; inset:0; z-index:80; display:grid; place-items:center; padding:16px; background:rgba(6,20,27,.62); }
+  .gate.hidden { display:none; }
+  .gatecard { width:100%; max-width:420px; padding:22px; border-radius:24px; background:var(--surface); color:var(--text); box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .gatecard h2 { margin:0 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .gatecard p { margin:6px 0; color:var(--muted); }
+  .gatecard .gl { display:flex; flex-direction:column; gap:8px; margin:12px 0 4px; }
+  .gatecard .gl a { color:var(--accent); font-weight:700; }
+  .gatecard .lmsg { margin:8px 0 0; font-size:14px; font-weight:600; color:var(--bad); }
+  .gatecard .lmsg:empty { display:none; }
+  .gatecard button { margin-top:16px; }
+  .gatecard .linkbtn2 { background:transparent; color:var(--muted); min-height:44px; margin-top:4px; font-weight:600; }
+  .gatecard .linkbtn2:not(:disabled):active { background:transparent; }
+  @media (hover:hover) { .gatecard .linkbtn2:hover { background:transparent; color:var(--text); } }
   #loginView .sheet .lmsg { margin:14px 2px 0; min-height:0; font-size:14.5px; font-weight:600; line-height:1.4; }
   #loginView .sheet .lmsg:empty { display:none; }
   #loginView .sheet .lmsg + button { margin-top:14px; }
@@ -543,10 +562,23 @@
       <div id="pwRow"><label for="password" id="pwLab">Password</label>
       <div class="fld"><svg class="ic lead"><use href="#i-lock"/></svg><input id="password" type="password" autocomplete="current-password" required>
         <button type="button" class="eye" id="pwEye" aria-label="Show password" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button></div></div>
+      <label class="checkrow hidden" id="agreeRow"><input type="checkbox" id="agree"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>
       <div id="loginMsg" class="lmsg" aria-live="polite"></div>
       <button type="submit" id="loginGo">Log in</button>
       <button type="button" class="linkbtn" id="forgotBtn">Forgot password?</button>
     </form>
+    <p class="legal">By using MYG you accept our <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+  </div>
+
+  <div id="termsGate" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gatecard">
+      <h2 id="gateTitle">Terms and Privacy Policy</h2>
+      <p>Please read and agree to continue using MYG.</p>
+      <p class="gl"><a href="terms.html" target="_blank" rel="noopener">Terms and conditions</a><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+      <div id="gateMsg" class="lmsg" aria-live="polite"></div>
+      <button type="button" id="termsAgree">I agree</button>
+      <button type="button" class="linkbtn2" id="termsOut">Log out</button>
+    </div>
   </div>
 
   <div id="homeView" class="hidden">
@@ -565,7 +597,7 @@
           <g class="avx expression-group" data-expr="inspecting" fill="#111111"><circle cx="37" cy="54" r="6.5"/><circle cx="63" cy="54" r="6.5"/></g>
           <g class="avx expression-group" data-expr="confused" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 47 L44 54 L38 61"/><path d="M62 47 L56 54 L62 61"/></g>
         </svg></button>
-        <div class="avbubble" id="avBubble" role="status" hidden><p class="avh" id="avHi"></p><p class="avm">Hope you are having a good day. Keep motivating!</p></div>
+        <div class="avbubble" id="avBubble" role="status" hidden><p class="avh" id="avHi"></p><p class="avm">Hope you are having a good day.</p><p class="avq" id="avQ"></p></div>
       </div>
     </div>
 
@@ -751,6 +783,7 @@
         <button type="button" class="acchead" aria-expanded="false"><h2>MYG: Manage Your Gym</h2><svg class="ic chv"><use href="#i-down"/></svg></button>
         <div class="accbody" inert><div class="accin">
         <div class="meta">Member retention app. Tracks who is slipping away, who is due to renew, and who checked in.</div>
+        <div class="legal-links"><a href="terms.html" target="_blank" rel="noopener">Terms and conditions</a><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
         </div></div>
       </div>
       <button class="ghost" id="logout" type="button" style="margin-top:4px">Log out</button>
@@ -2352,6 +2385,13 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   // ---- avatar greeting in the top-right corner ----
   const avSet = n => document.querySelectorAll("#avBtn .avx").forEach(g => g.classList.toggle("active", g.dataset.expr === n));
   let avTimer = 0;
+  const AV_LINES = ["A full gym starts with one member who feels noticed. Say hello to someone today.", "Every renewal is a member saying they trust you.", "Small wins add up. Celebrate today's check-ins.", "The members who stop coming need a call, not a reminder. You've got this.", "Consistency built your gym. Keep showing up like you ask your members to.", "A friendly word at the front desk keeps members for months.", "Today's effort is next month's growth.", "Your gym changes lives, one workout at a time.", "Check the red list, make two calls, and win the day.", "A great gym is built on good habits. Yours are working.", "Remember why you started. Your members feel it too.", "Progress is quiet, then suddenly obvious. Keep going.", "Treat every member like a regular, and they will become one.", "Thank one member today. It travels further than you think.", "Strong gyms are built by owners who stay patient.", "Every member who stays is a story you helped write.", "Be the energy you want to see on the gym floor.", "One call today can save a membership.", "Your hard work is the reason people feel stronger.", "Slow days are for planning. Busy days are for celebrating.", "You are building something people rely on. That matters.", "Lead by example. Your team watches what you do.", "Good service is remembered longer than any offer.", "Take a moment to be proud of how far the gym has come.", "Show up, smile, repeat. That is the whole secret.", "Keep your promises to members and the rest follows.", "The best marketing is a member who loves coming in.", "Look after your team and they will look after your members.", "Rest well. A fresh owner makes a better gym.", "Today is a good day to make someone's workout better."];
+  function avLine() {
+    let last = -1; try { last = +localStorage.getItem("mygAvLine"); } catch (e) {}
+    let i; do { i = Math.floor(Math.random() * AV_LINES.length); } while (i === last && AV_LINES.length > 1);
+    try { localStorage.setItem("mygAvLine", String(i)); } catch (e) {}
+    return AV_LINES[i];
+  }
   function greetText() {
     const h = new Date().getHours();
     return h < 12 ? "Good morning!" : h < 17 ? "Good afternoon!" : "Good evening!";
@@ -2359,13 +2399,32 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   function avHide() { clearTimeout(avTimer); $("avBubble").classList.remove("show"); $("avBtn").setAttribute("aria-expanded", "false"); avSet("neutral"); setTimeout(() => { if (!$("avBubble").classList.contains("show")) $("avBubble").hidden = true; }, 160); }
   function avGreet() {
     clearTimeout(avTimer);
-    $("avHi").textContent = greetText();
+    $("avHi").textContent = greetText(); $("avQ").textContent = avLine();
     const b = $("avBubble"); b.hidden = false; void b.offsetWidth; b.classList.add("show");
     $("avBtn").setAttribute("aria-expanded", "true"); avSet("happy");
-    avTimer = setTimeout(avHide, 5000);
+    avTimer = setTimeout(avHide, 6500);
   }
   $("avBtn").addEventListener("click", () => { $("avBubble").classList.contains("show") ? avHide() : avGreet(); });
   document.addEventListener("click", e => { if ($("avBubble").classList.contains("show") && !$("avBox").contains(e.target)) avHide(); });
+  // ---- keep a server record of who agreed to the Terms and Privacy Policy ----
+  let justAgreed = false;
+  async function checkTerms() {
+    let r; try { r = await db.rpc("terms_accepted", { p_version: TERMS_V }); } catch (e) { return; }
+    if (r.error || r.data === true) return;      // not set up yet, or already agreed
+    if (justAgreed) { justAgreed = false; try { await db.rpc("accept_terms", { p_version: TERMS_V }); } catch (e) {} return; }
+    $("gateMsg").textContent = ""; $("termsGate").classList.remove("hidden"); $("termsAgree").focus();
+  }
+  $("termsAgree").addEventListener("click", async () => {
+    $("termsAgree").disabled = true;
+    try {
+      const { error } = await db.rpc("accept_terms", { p_version: TERMS_V });
+      if (error) { $("gateMsg").textContent = "Could not save. Check your internet and try again."; return; }
+      try { localStorage.setItem("mygTerms", TERMS_V); } catch (e) {}
+      $("termsGate").classList.add("hidden");
+    } catch (e) { $("gateMsg").textContent = "Could not save. Check your internet and try again."; }
+    finally { $("termsAgree").disabled = false; }
+  });
+  $("termsOut").addEventListener("click", () => { $("termsGate").classList.add("hidden"); $("logout").click(); });
   // ---- About: cards start closed every time you come back ----
   function resetAbout() {
     document.querySelectorAll("#aboutView .acc.open").forEach(c => {
@@ -2469,6 +2528,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   });
 
   function showLogin() {
+    $("agreeRow").classList.toggle("hidden", loginMode !== "login" || termsOk());
     navStack = [];
     if ($("password").type !== "password") $("pwEye").click();
     hideSplash();
@@ -2507,6 +2567,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     say("");
     setTab("red");
     setTimeout(avGreet, 900);
+    checkTerms();
     refreshAlertCount(); refreshLiveCount(); refreshRenewCount();
     clearInterval(alertTimer);
     alertTimer = setInterval(() => {
@@ -3870,6 +3931,8 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     pw.focus();
   });
   // ---- forgot password / choose a new password ----
+  const TERMS_V = "1";
+  const termsOk = () => { try { return localStorage.getItem("mygTerms") === TERMS_V; } catch (e) { return false; } };
   let loginMode = "login";
   function setLoginMode(m) {
     loginMode = m;
@@ -3882,6 +3945,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     $("loginGo").textContent = m === "reset" ? "Send reset link" : m === "newpw" ? "Save new password" : "Log in";
     $("forgotBtn").textContent = m === "reset" ? "Back to log in" : "Forgot password?";
     $("forgotBtn").classList.toggle("hidden", m === "newpw");
+    $("agreeRow").classList.toggle("hidden", m !== "login" || termsOk());
     $("loginGo").disabled = false; clearInterval(resetTimer);
     if (m === "reset") tickReset();
     say("");
@@ -3935,11 +3999,17 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
       return;
     }
+    justAgreed = false;
+    if (!termsOk()) {
+      if (!$("agree").checked) return say("Please tick the box to agree to the Terms and Privacy Policy.", "err");
+      justAgreed = true;
+    }
     say("Logging in...");
     try {
       const { data, error } = await db.auth.signInWithPassword({
         email: $("email").value.trim(), password: $("password").value });
       if (error) { say(error.message, "err"); return; }
+      try { localStorage.setItem("mygTerms", TERMS_V); } catch (e) {}
       await showHome(data.user);
     } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
   });
