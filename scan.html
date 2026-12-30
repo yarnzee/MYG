@@ -2,6 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://qlkjrcedambjlytdkzdr.supabase.co wss://qlkjrcedambjlytdkzdr.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location}catch(e){}}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MYG Check-in</title>
 <meta name="theme-color" content="#F4F3FB">
@@ -34,6 +37,8 @@
   .seal svg { width:62%; height:62%; fill:none; stroke:#22c55e; stroke-linecap:round; stroke-linejoin:round; }
   .seal .sring { stroke-width:3; stroke-dasharray:151; stroke-dashoffset:151; }
   .seal .stick { stroke-width:4; stroke-dasharray:44; stroke-dashoffset:44; }
+  .legalf { margin:0; padding:10px 16px calc(14px + env(safe-area-inset-bottom)); text-align:center; font-size:12.5px; color:var(--muted); }
+  .legalf a { color:var(--accent); font-weight:700; }
   button { -webkit-tap-highlight-color:transparent; }
   button { width:100%; min-height:60px; margin-top:20px; padding:14px; border:0; border-radius:18px; background:var(--btn-bg, var(--ink)); color:var(--paper); font-family:inherit; font-size:18px; font-weight:700; }
   button:active { background:var(--press); transform:scale(.985); }
@@ -141,6 +146,7 @@
 
   <div class="card result hidden" id="resultCard" aria-live="polite"></div>
 </div>
+<p class="legalf"><a href="privacy.html">Privacy Policy</a></p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
