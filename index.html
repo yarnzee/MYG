@@ -76,6 +76,24 @@
   input:focus-visible, select:focus-visible, textarea:focus-visible { outline:0; box-shadow:inset 0 0 0 2px var(--accent); }
   .top button { width:auto; min-height:42px; margin:0; padding:8px 16px; font-size:14px; white-space:nowrap; flex-shrink:0; border-radius:999px; }
   .top > div { min-width:0; }
+  .top > .avbox { position:relative; flex:none; }
+  .top button.avbtn { width:48px; height:48px; min-height:48px; padding:0; border-radius:50%; background:var(--accent-bg, var(--surface)); box-shadow:inset 0 0 0 1px var(--line); display:grid; place-items:center; }
+  .top button.avbtn:not(:disabled):active { transform:scale(.92); background:var(--accent-bg, var(--surface)); }
+  @media (hover:hover) { .top button.avbtn:hover { background:var(--accent-bg, var(--surface)); } }
+  .avbtn .avatar-svg { width:36px; height:36px; display:block; animation:avfloat 3s ease-in-out infinite; }
+  @keyframes avfloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-2px); } }
+  .avx { opacity:0; transition:opacity .15s ease-in-out; }
+  .avx.active { opacity:1; }
+  .avx.blink { transform-origin:center 54px; animation:avblink 4s infinite; }
+  @keyframes avblink { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.1); } }
+  .avbubble { position:absolute; inset-block-start:calc(100% + 12px); inset-inline-end:0; z-index:30; width:min(270px, 74vw); padding:14px 16px; border-radius:20px; background:var(--surface); color:var(--text); box-shadow:0 2px 6px rgba(16,24,40,.08), 0 12px 30px rgba(16,24,40,.22); transform-origin:calc(100% - 24px) 0; opacity:0; transform:scale(.7); transition:opacity .15s ease-out, transform .15s ease-out; pointer-events:none; }
+  .avbubble.show { opacity:1; transform:none; transition-duration:.25s; pointer-events:auto; }
+  .avbubble::before { content:""; position:absolute; inset-block-start:-7px; inset-inline-end:18px; width:16px; height:16px; background:var(--surface); border-radius:5px 0 0 0; transform:rotate(45deg); }
+  .avbubble p { margin:0; }
+  .avbubble .avh { font-size:18px; font-weight:800; letter-spacing:-.01em; }
+  .avbubble .avm { margin-top:4px; font-size:14px; line-height:1.45; color:var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .avbtn .avatar-svg, .avx.blink { animation:none; } .avbubble { transition:none; } }
+
   button.ghost[data-back] { width:auto; margin:0 0 10px !important; padding:8px 14px 8px 8px; border:0; min-height:42px; border-radius:999px; color:var(--accent); background:var(--accent-bg); font-size:14px; font-weight:700; }
   .actions { display:flex; gap:8px; margin-top:14px; }
   .actions a, .actions button { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; min-height:50px; padding:10px 8px; margin:0;
@@ -534,6 +552,21 @@
   <div id="homeView" class="hidden">
     <div class="top">
       <div><h1 id="title">Red list</h1><p class="sub" id="count" style="margin:0"></p></div>
+      <div class="avbox" id="avBox">
+        <button type="button" class="avbtn" id="avBtn" aria-label="Say hello" aria-expanded="false"><svg class="avatar-svg mini" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M50,14 C72,14 86,34 86,58 C86,78 73,88 50,88 C27,88 14,78 14,58 C14,34 28,14 50,14 Z" fill="#4A72E8"/>
+          <g class="avx expression-group active blink" data-expr="neutral" fill="#111111"><rect x="33" y="42" width="8" height="22" rx="4"/><rect x="59" y="42" width="8" height="22" rx="4"/></g>
+          <g class="avx expression-group" data-expr="happy" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round"><path d="M31 58 C31 46, 43 46, 43 58"/><path d="M57 58 C57 46, 69 46, 69 58"/></g>
+          <g class="avx expression-group" data-expr="surprised" fill="#111111"><rect x="30" y="36" width="12" height="32" rx="6"/><rect x="58" y="36" width="12" height="32" rx="6"/></g>
+          <g class="avx expression-group" data-expr="sad" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round"><line x1="34" y1="60" x2="41" y2="48"/><line x1="66" y1="60" x2="59" y2="48"/></g>
+          <g class="avx expression-group" data-expr="sleepy" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round"><path d="M31 52 C33 58, 41 58, 43 52"/><path d="M57 52 C59 58, 67 58, 69 52"/></g>
+          <g class="avx expression-group" data-expr="squinted" fill="#111111"><rect x="29" y="51" width="15" height="7" rx="3.5"/><rect x="56" y="51" width="15" height="7" rx="3.5"/></g>
+          <g class="avx expression-group" data-expr="calm" fill="#111111"><ellipse cx="37" cy="54" rx="8.5" ry="7.5"/><ellipse cx="63" cy="54" rx="8.5" ry="7.5"/></g>
+          <g class="avx expression-group" data-expr="inspecting" fill="#111111"><circle cx="37" cy="54" r="6.5"/><circle cx="63" cy="54" r="6.5"/></g>
+          <g class="avx expression-group" data-expr="confused" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 47 L44 54 L38 61"/><path d="M62 47 L56 54 L62 61"/></g>
+        </svg></button>
+        <div class="avbubble" id="avBubble" role="status" hidden><p class="avh" id="avHi"></p><p class="avm">Hope you are having a good day. Keep motivating!</p></div>
+      </div>
     </div>
 
     <div id="redView"><div id="list"></div></div>
@@ -2316,6 +2349,23 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       if (open) body.removeAttribute("inert"); else body.setAttribute("inert", "");
     });
   });
+  // ---- avatar greeting in the top-right corner ----
+  const avSet = n => document.querySelectorAll("#avBtn .avx").forEach(g => g.classList.toggle("active", g.dataset.expr === n));
+  let avTimer = 0;
+  function greetText() {
+    const h = new Date().getHours();
+    return h < 12 ? "Good morning!" : h < 17 ? "Good afternoon!" : "Good evening!";
+  }
+  function avHide() { clearTimeout(avTimer); $("avBubble").classList.remove("show"); $("avBtn").setAttribute("aria-expanded", "false"); avSet("neutral"); setTimeout(() => { if (!$("avBubble").classList.contains("show")) $("avBubble").hidden = true; }, 160); }
+  function avGreet() {
+    clearTimeout(avTimer);
+    $("avHi").textContent = greetText();
+    const b = $("avBubble"); b.hidden = false; void b.offsetWidth; b.classList.add("show");
+    $("avBtn").setAttribute("aria-expanded", "true"); avSet("happy");
+    avTimer = setTimeout(avHide, 5000);
+  }
+  $("avBtn").addEventListener("click", () => { $("avBubble").classList.contains("show") ? avHide() : avGreet(); });
+  document.addEventListener("click", e => { if ($("avBubble").classList.contains("show") && !$("avBox").contains(e.target)) avHide(); });
   // ---- About: cards start closed every time you come back ----
   function resetAbout() {
     document.querySelectorAll("#aboutView .acc.open").forEach(c => {
@@ -2456,6 +2506,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     document.body.classList.add("in-app");
     say("");
     setTab("red");
+    setTimeout(avGreet, 900);
     refreshAlertCount(); refreshLiveCount(); refreshRenewCount();
     clearInterval(alertTimer);
     alertTimer = setInterval(() => {
