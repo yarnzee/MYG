@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://qlkjrcedambjlytdkzdr.supabase.co wss://qlkjrcedambjlytdkzdr.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location}catch(e){}}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MYG - Manage Your Gym</title>
 <link rel="manifest" href="manifest.json">
@@ -352,6 +355,7 @@
     #loginView .sheet { display:flex; flex-direction:column; justify-content:center; padding:36px max(32px, calc((100% - 480px) / 2)) calc(48px + env(safe-area-inset-bottom, 0px)); border-radius:36px 36px 0 0; }
     #loginView .sheet h2 { font-size:24px; margin-top:0; }
     #loginView .sheet input { min-height:58px; font-size:17px; }
+    #loginView .sheet input[type=checkbox] { width:22px; height:22px; min-height:0; flex:none; }
     #loginView .sheet button { min-height:60px; }
     #list, #renewals, #alerts, #membersList, #liveList, #staffList, #memberDetail, #report {
       display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:start; }
@@ -365,6 +369,7 @@
   @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
     #loginView { flex-direction:row; }
     #loginView .brand { flex:1.1; justify-content:center; min-height:0; }
+    #loginView .legal { position:absolute; left:clamp(36px, 8vw, 96px); bottom:24px; margin:0; max-width:44%; text-align:left; }
     #loginView .sheet { flex:1; border-radius:36px 0 0 36px; margin:0; padding:48px clamp(40px, 6vw, 96px); box-shadow:-8px 0 30px rgba(0,0,0,.12); }
   }
   /* Landscape iPad and desktop: menu moves to a side rail */
@@ -2406,6 +2411,18 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   }
   $("avBtn").addEventListener("click", () => { $("avBubble").classList.contains("show") ? avHide() : avGreet(); });
   document.addEventListener("click", e => { if ($("avBubble").classList.contains("show") && !$("avBox").contains(e.target)) avHide(); });
+  // ---- log out automatically after a long time with no use ----
+  const IDLE_MINUTES = 60;
+  const idleMs = IDLE_MINUTES * 60000;
+  let lastTouch = 0;
+  function touchActive(force) {
+    const n = Date.now(); if (!force && n - lastTouch < 15000) return;
+    lastTouch = n; try { localStorage.setItem("mygLast", String(n)); } catch (e) {}
+  }
+  function idleExpired() { let t = 0; try { t = +localStorage.getItem("mygLast") || 0; } catch (e) {} return t > 0 && Date.now() - t > idleMs; }
+  ["pointerdown", "keydown", "touchstart", "scroll"].forEach(ev => addEventListener(ev, () => { if (currentUser) touchActive(false); }, { passive: true }));
+  setInterval(() => { if (currentUser && idleExpired()) { $("logout").click(); setTimeout(() => say("You were logged out because the app was not used for a while. Please log in again.", "err"), 400); } }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser && idleExpired()) { $("logout").click(); setTimeout(() => say("You were logged out because the app was not used for a while. Please log in again.", "err"), 400); } });
   // ---- keep a server record of who agreed to the Terms and Privacy Policy ----
   let justAgreed = false;
   async function checkTerms() {
@@ -2536,6 +2553,12 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   }
 
   async function showHome(user) {
+    if (idleExpired()) {
+      try { await db.auth.signOut(); } catch (e) {}
+      showLogin(); say("You were logged out because the app was not used for a while. Please log in again.", "err");
+      try { localStorage.removeItem("mygLast"); } catch (e) {}
+      return false;
+    }
     // Both checks run together so the app opens as fast as possible.
     const [{ data: isStaff, error: se }, { data: role }] = await Promise.all([db.rpc("is_staff"), db.rpc("my_role")]);
     if (se || isStaff !== true) {
@@ -2557,7 +2580,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       : "Can do: check members in, add and renew members, red list, renewals, alerts, and fix a member's name or phone. Money, reports, PINs and staff accounts are owner only.";
     $("posterCard").classList.toggle("hidden", !isOwner);
     loadMembership();
-    currentUser = user;
+    currentUser = user; touchActive(true);
     hideSplash();
     $("loginView").classList.add("hidden");
     $("homeView").classList.remove("hidden");
@@ -3995,6 +4018,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
         const { data, error } = await db.auth.updateUser({ password: pw });
         if (error) return say(error.message, "err");
         $("password").value = ""; setLoginMode("login");
+        touchActive(true);
         await showHome(data.user);
       } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
       return;
@@ -4010,6 +4034,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
         email: $("email").value.trim(), password: $("password").value });
       if (error) { say(error.message, "err"); return; }
       try { localStorage.setItem("mygTerms", TERMS_V); } catch (e) {}
+      touchActive(true);
       await showHome(data.user);
     } catch (err) { say("Could not reach the server. Check your internet.", "err"); }
   });
