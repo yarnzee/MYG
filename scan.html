@@ -98,32 +98,35 @@
   .bubble::after { content:""; position:absolute; inset-inline-start:50%; bottom:-8px; width:18px; height:18px; margin-inline-start:-9px; background:var(--card); border-radius:0 0 5px 0; transform:rotate(45deg); }
   .bubble .q { margin:0; font-size:21px; line-height:1.3; font-weight:700; letter-spacing:-.01em; text-wrap:balance; }
   .bubble .m { margin:8px 0 0; font-size:15px; line-height:1.5; color:var(--muted); text-wrap:pretty; }
-  .avwrap { position:relative; width:92px; height:92px; flex:none; transform:translateY(62px); will-change:transform; }
+  .avwrap { position:relative; width:92px; height:78px; flex:none; transform:translateY(62px); will-change:transform; }
   .avatar-svg { width:100%; height:100%; display:block; overflow:visible; }
   .avwrap.live .avatar-svg { animation:float 3s ease-in-out infinite; }
   @keyframes float { 0%,100% { transform:translateY(0) scale(1,1); } 50% { transform:translateY(-4px) scale(1.01,.99); } }
   .expression-group { opacity:0; transition:opacity .15s ease-in-out; pointer-events:none; }
   .expression-group.active { opacity:1; }
-  .blink { transform-origin:center 54px; animation:blinkAnim 4s infinite; }
+  .zzz { fill:#172344; font-family:Inter, system-ui, sans-serif; font-weight:800; animation:zz 2.4s ease-in-out infinite; }
+  .zzz:nth-of-type(2) { animation-delay:.5s; } .zzz:nth-of-type(3) { animation-delay:1s; }
+  @keyframes zz { 0%,100% { transform:translate(0,0); opacity:.4; } 50% { transform:translate(3px,-5px); opacity:1; } }
+  .blink { transform-box:fill-box; transform-origin:center; animation:blinkAnim 4s infinite; }
   @keyframes blinkAnim { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.1); } }
-  @media (prefers-reduced-motion: reduce) { .avwrap.live .avatar-svg, .blink { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .avwrap.live .avatar-svg, .blink, .zzz { animation:none; } }
   @media (prefers-reduced-motion: reduce) { .badge, .badge .ring, .badge .mark, #details, .stagger > * { animation:none; stroke-dashoffset:0; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="stage hidden" id="stage"><div class="bubble" id="bubble" role="status"></div><div class="avwrap" id="avwrap">
-        <svg id="avatar" class="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M50,14 C72,14 86,34 86,58 C86,78 73,88 50,88 C27,88 14,78 14,58 C14,34 28,14 50,14 Z" fill="#4A72E8"/>
-          <g class="expression-group active blink" data-expr="neutral" fill="#111111"><rect x="33" y="42" width="8" height="22" rx="4"/><rect x="59" y="42" width="8" height="22" rx="4"/></g>
-          <g class="expression-group" data-expr="happy" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round"><path d="M31 58 C31 46, 43 46, 43 58"/><path d="M57 58 C57 46, 69 46, 69 58"/></g>
-          <g class="expression-group" data-expr="surprised" fill="#111111"><rect x="30" y="36" width="12" height="32" rx="6"/><rect x="58" y="36" width="12" height="32" rx="6"/></g>
-          <g class="expression-group" data-expr="sad" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round"><line x1="34" y1="60" x2="41" y2="48"/><line x1="66" y1="60" x2="59" y2="48"/></g>
-          <g class="expression-group" data-expr="sleepy" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round"><path d="M31 52 C33 58, 41 58, 43 52"/><path d="M57 52 C59 58, 67 58, 69 52"/></g>
-          <g class="expression-group" data-expr="squinted" fill="#111111"><rect x="29" y="51" width="15" height="7" rx="3.5"/><rect x="56" y="51" width="15" height="7" rx="3.5"/></g>
-          <g class="expression-group" data-expr="calm" fill="#111111"><ellipse cx="37" cy="54" rx="8.5" ry="7.5"/><ellipse cx="63" cy="54" rx="8.5" ry="7.5"/></g>
-          <g class="expression-group" data-expr="inspecting" fill="#111111"><circle cx="37" cy="54" r="6.5"/><circle cx="63" cy="54" r="6.5"/></g>
-          <g class="expression-group" data-expr="confused" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 47 L44 54 L38 61"/><path d="M62 47 L56 54 L62 61"/></g>
+        <svg id="avatar" class="avatar-svg" viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 65 10 C 93 10, 112 38, 114 66 C 116 88, 102 99, 65 99 C 28 99, 14 88, 16 66 C 18 38, 37 10, 65 10 Z" fill="#3b63d4"/>
+          <g class="expression-group active blink" data-expr="neutral"><rect x="44" y="48" width="9" height="24" rx="4.5" fill="#111827"/><rect x="77" y="48" width="9" height="24" rx="4.5" fill="#111827"/></g>
+          <g class="expression-group" data-expr="happy"><path d="M 38 62 A 11 11 0 0 1 60 62" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/><path d="M 70 62 A 11 11 0 0 1 92 62" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/></g>
+          <g class="expression-group" data-expr="surprised"><rect x="39" y="42" width="17" height="36" rx="8.5" fill="#111827"/><rect x="74" y="42" width="17" height="36" rx="8.5" fill="#111827"/></g>
+          <g class="expression-group" data-expr="sad"><rect x="44" y="51" width="9" height="22" rx="4.5" fill="#111827" transform="rotate(24 48.5 62)"/><rect x="77" y="51" width="9" height="22" rx="4.5" fill="#111827" transform="rotate(-24 81.5 62)"/></g>
+          <g class="expression-group" data-expr="sleepy"><path d="M 38 58 Q 49 69 60 58" fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round"/><path d="M 70 58 Q 81 69 92 58" fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round"/><text class="zzz" x="96" y="46" font-size="13">z</text><text class="zzz" x="105" y="32" font-size="19">Z</text><text class="zzz" x="119" y="16" font-size="25">Z</text></g>
+          <g class="expression-group" data-expr="squinted"><rect x="36" y="57" width="22" height="8" rx="4" fill="#111827"/><rect x="72" y="57" width="22" height="8" rx="4" fill="#111827"/></g>
+          <g class="expression-group" data-expr="calm"><ellipse cx="47" cy="61" rx="13" ry="10" fill="#111827"/><ellipse cx="83" cy="61" rx="13" ry="10" fill="#111827"/></g>
+          <g class="expression-group" data-expr="inspecting"><circle cx="48" cy="61" r="8.5" fill="#111827"/><circle cx="82" cy="61" r="8.5" fill="#111827"/></g>
+          <g class="expression-group" data-expr="confused"><path d="M 45 48 Q 59 61 45 74" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/><path d="M 85 48 Q 71 61 85 74" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/></g>
         </svg>
   </div></div>
   <div class="card" id="loadingCard"><h1>MYG check-in</h1><p class="sub">Checking you in...</p></div>
@@ -166,7 +169,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, cls, text) { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
-  function view(name) { ["loadingCard", "pinCard", "resultCard"].forEach(id => $(id).classList.toggle("hidden", id !== name)); if (name === "loadingCard") hideStage(); else if (name === "pinCard") runStage("quote"); }
+  function view(name) { ["loadingCard", "pinCard", "resultCard"].forEach(id => $(id).classList.toggle("hidden", id !== name)); if (name === "loadingCard") hideStage(); else if (name === "pinCard") runStage("pin"); }
 
   function show(big, small, cls) {
     const m = $("msg"); m.replaceChildren();
@@ -302,34 +305,45 @@
   // ---- the avatar: peeks over the top of the card, jumps up, then says its line ----
   const STAGE = { kind: null, t: 0 };
   function setExpr(name) { document.querySelectorAll("#avatar .expression-group").forEach(g => g.classList.toggle("active", g.dataset.expr === name)); }
+  // how the avatar feels in each situation (change these numbers to tune)
+  const SLEEPY_MIN = 90, SLEEPY_AFTER_HOUR = 17, SHORT_MAX = 40, EXPIRY_DAYS = 3;
+  let wrong = 0;
+  const pinMood = () => wrong >= 3 ? "confused" : "inspecting";
   function hideStage() { STAGE.t++; STAGE.kind = null; $("stage").classList.add("hidden"); }
-  async function runStage(kind, name) {
+  async function runStage(kind, name, extra) {
     const st = $("stage"), bub = $("bubble"), av = $("avwrap");
     if (STAGE.kind === kind) { st.classList.remove("hidden"); return; }
     STAGE.kind = kind; const tok = ++STAGE.t;
     bub.replaceChildren();
-    if (kind === "quote") bub.append(el("p", "q", "\u201C" + pickQuote() + "\u201D"));
+    const fixed = (extra && extra.mood) || (kind === "pin" ? pinMood() : null);
+    if (extra && extra.title) bub.append(el("p", "q", extra.title), el("p", "m", extra.msg));
+    else if (kind === "quote" || kind === "pin") bub.append(el("p", "q", "\u201C" + pickQuote() + "\u201D"));
     else { const t = THANKS[Math.floor(Math.random() * THANKS.length)]; bub.append(el("p", "q", t[0] + (name ? ", " + name.split(" ")[0] : "") + "!"), el("p", "m", t[1])); }
     [av, bub].forEach(x => x.getAnimations().forEach(a => a.cancel()));
-    av.classList.remove("live"); bub.style.opacity = "0"; st.classList.remove("hidden"); setExpr("inspecting");
+    av.classList.remove("live"); bub.style.opacity = "0"; st.classList.remove("hidden"); setExpr(fixed || "inspecting");
     av.style.transform = "translateY(62px)";
-    if (reduced) { av.style.transform = "translateY(14px)"; bub.style.opacity = "1"; setExpr("happy"); av.classList.add("live"); return; }
+    if (reduced) { av.style.transform = "translateY(14px)"; bub.style.opacity = "1"; setExpr(fixed || "happy"); av.classList.add("live"); return; }
     await wait(650); if (tok !== STAGE.t) return;
-    setExpr("surprised");
+    setExpr(fixed || "surprised");
     await av.animate([
       { transform: "translateY(62px) scale(1,1)" }, { transform: "translateY(62px) scale(1.06,.94)", offset: .14 },
       { transform: "translateY(-44px) scale(.92,1.1)", offset: .55 }, { transform: "translateY(14px) scale(1.12,.88)", offset: .88 }, { transform: "translateY(14px) scale(1,1)" }
     ], { duration: 720, easing: "cubic-bezier(.3,0,.3,1)", fill: "forwards" }).finished.catch(() => {});
     if (tok !== STAGE.t) return;
-    setExpr("happy"); av.classList.add("live");
+    setExpr(fixed || "happy"); av.classList.add("live");
     bub.animate([{ opacity: 0, transform: "scale(.6) translateY(10px)" }, { opacity: 1, transform: "scale(1.04) translateY(0)", offset: .7 }, { opacity: 1, transform: "none" }], { duration: 380, easing: "ease-out", fill: "forwards" });
+    if (fixed) return;
     await wait(4500); if (tok === STAGE.t) setExpr("neutral");
   }
 
   async function showCheckout(r) {
     const card = $("resultCard"); card.replaceChildren();
     card.append(badge("ok"), el("h2", "", "Checked out"), el("p", "sub2", "See you soon, " + r.name + "!"));
-    view("resultCard"); runStage("thanks", r.name);
+    view("resultCard");
+    { const m = r.minutes || 0, hr = r.out_at ? new Date(r.out_at).getHours() : 12, nm = (r.name || "").split(" ")[0];
+      if (m >= SLEEPY_MIN && hr >= SLEEPY_AFTER_HOUR) runStage("mood-sleepy", r.name, { mood: "sleepy", title: "Long session" + (nm ? ", " + nm : "") + "!", msg: "Great work today. Go home and rest well tonight." });
+      else if (m <= SHORT_MAX) runStage("mood-short", r.name, { mood: "surprised", title: "That was quick" + (nm ? ", " + nm : "") + "!", msg: "A short session today, but every bit counts. See you next time." });
+      else runStage("thanks", r.name); }
     await wait(reduced ? 0 : 1500);
     card.querySelector(".badge").classList.add("small");
     const d = el("div"); d.id = "details";
@@ -355,8 +369,12 @@
       card.append(el("p", "sub2", "Please renew at the front desk."));
       card.append(notYou()); view("resultCard"); hideStage(); return;
     }
+    wrong = 0;
     card.append(badge("ok"), el("h2", "", r.already ? "Already checked in" : "Checked in"), el("p", "sub2", "Welcome, " + r.name + "! Scan again when you leave to check out."));
-    view("resultCard"); runStage("quote");
+    view("resultCard");
+    if (r.days_left != null && r.days_left >= 0 && r.days_left <= EXPIRY_DAYS)
+      runStage("mood-sad", r.name, { mood: "sad", title: r.days_left === 0 ? "Your plan ends today" : "Your plan ends in " + r.days_left + (r.days_left === 1 ? " day" : " days"), msg: "Please renew at the front desk so you don't miss a day." });
+    else runStage("quote");
     await wait(reduced ? 0 : 1500);
     card.querySelector(".badge").classList.add("small");
     const d = el("div"); d.id = "details";
@@ -390,7 +408,7 @@
       badlink: ["Please scan the poster again", "This link is out of date. Scan the QR code at the gym."],
     };
     const m = map[r.status] || ["PIN not recognised", "Check your PIN, or see the front desk."];
-    view("pinCard"); hideStage(); show(m[0], m[1], "err");
+    view("pinCard"); if (map[r.status]) hideStage(); show(m[0], m[1], "err");
   }
 
   async function init() {
@@ -448,7 +466,10 @@
       if (r.device) setDev(r.device);
       await mergeAndSeal(); resetPin(); busy = false; return showResult(r);
     }
+    const isWrong = ["frozen", "paused", "busy", "badlink"].indexOf(r.status) < 0;
+    if (isWrong) { wrong++; setExpr(wrong >= 3 ? "confused" : "squinted"); }
     await failPin(); busy = false; problem(r);
+    if (isWrong && wrong < 3) { const k = STAGE.t; await wait(1800); if (k === STAGE.t && STAGE.kind === "pin") setExpr("inspecting"); }
   }
   boxes.forEach((b, i) => {
     b.addEventListener("input", () => {
