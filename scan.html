@@ -303,8 +303,9 @@
     return QUOTES[i];
   }
   // ---- the avatar: peeks over the top of the card, jumps up, then says its line ----
-  const STAGE = { kind: null, t: 0 };
-  function setExpr(name) { document.querySelectorAll("#avatar .expression-group").forEach(g => g.classList.toggle("active", g.dataset.expr === name)); }
+  const STAGE = { kind: null, t: 0, said: false };
+  let exprTick = 0;
+  function setExpr(name) { exprTick++; document.querySelectorAll("#avatar .expression-group").forEach(g => g.classList.toggle("active", g.dataset.expr === name)); }
   // how the avatar feels in each situation (change these numbers to tune)
   const SLEEPY_MIN = 90, SLEEPY_AFTER_HOUR = 17, SHORT_MAX = 40, EXPIRY_DAYS = 3;
   let wrong = 0;
@@ -313,6 +314,15 @@
   async function runStage(kind, name, extra) {
     const st = $("stage"), bub = $("bubble"), av = $("avwrap");
     if (STAGE.kind === kind) { st.classList.remove("hidden"); return; }
+    if (STAGE.said) {
+      // the quote and the jump happen only once per visit; after that only the face changes
+      const wasHidden = st.classList.contains("hidden");
+      STAGE.kind = kind; st.classList.remove("hidden");
+      if (extra && extra.mood) setExpr(extra.mood);
+      else if (kind === "pin") { if (wasHidden) setExpr(pinMood()); }
+      else setExpr("happy");
+      return;
+    }
     STAGE.kind = kind; const tok = ++STAGE.t;
     bub.replaceChildren();
     const fixed = (extra && extra.mood) || (kind === "pin" ? pinMood() : null);
@@ -322,7 +332,7 @@
     [av, bub].forEach(x => x.getAnimations().forEach(a => a.cancel()));
     av.classList.remove("live"); bub.style.opacity = "0"; st.classList.remove("hidden"); setExpr(fixed || "inspecting");
     av.style.transform = "translateY(62px)";
-    if (reduced) { av.style.transform = "translateY(14px)"; bub.style.opacity = "1"; setExpr(fixed || "happy"); av.classList.add("live"); return; }
+    if (reduced) { av.style.transform = "translateY(14px)"; bub.style.opacity = "1"; setExpr(fixed || "happy"); av.classList.add("live"); STAGE.said = true; return; }
     await wait(650); if (tok !== STAGE.t) return;
     setExpr(fixed || "surprised");
     await av.animate([
@@ -330,10 +340,10 @@
       { transform: "translateY(-44px) scale(.92,1.1)", offset: .55 }, { transform: "translateY(14px) scale(1.12,.88)", offset: .88 }, { transform: "translateY(14px) scale(1,1)" }
     ], { duration: 720, easing: "cubic-bezier(.3,0,.3,1)", fill: "forwards" }).finished.catch(() => {});
     if (tok !== STAGE.t) return;
-    setExpr(fixed || "happy"); av.classList.add("live");
+    setExpr(fixed || "happy"); av.classList.add("live"); STAGE.said = true;
     bub.animate([{ opacity: 0, transform: "scale(.6) translateY(10px)" }, { opacity: 1, transform: "scale(1.04) translateY(0)", offset: .7 }, { opacity: 1, transform: "none" }], { duration: 380, easing: "ease-out", fill: "forwards" });
     if (fixed) return;
-    await wait(4500); if (tok === STAGE.t) setExpr("neutral");
+    const et = exprTick; await wait(4500); if (tok === STAGE.t && et === exprTick) setExpr("neutral");
   }
 
   async function showCheckout(r) {
@@ -364,8 +374,8 @@
     if (r.action === "checkout") return showCheckout(r);
     const card = $("resultCard"); card.replaceChildren();
     if (r.expired) {
-      card.append(badge("bad"), el("h2", "", "Membership expired"), el("p", "sub2", "Hi " + r.name + ","));
-      card.append(el("div", "exp-date", r.expiry ? "Expired on " + fmtDate(r.expiry) : "No active plan found"));
+      card.append(badge("bad"), el("h2", "", r.cancelled ? "Membership cancelled" : "Membership expired"), el("p", "sub2", "Hi " + r.name + ","));
+      card.append(el("div", "exp-date", r.expiry ? "Expired on " + fmtDate(r.expiry) : r.cancelled ? "Your plan was cancelled" : "No active plan found"));
       card.append(el("p", "sub2", "Please renew at the front desk."));
       card.append(notYou()); view("resultCard"); hideStage(); return;
     }
@@ -469,7 +479,7 @@
     const isWrong = ["frozen", "paused", "busy", "badlink"].indexOf(r.status) < 0;
     if (isWrong) { wrong++; setExpr(wrong >= 3 ? "confused" : "squinted"); }
     await failPin(); busy = false; problem(r);
-    if (isWrong && wrong < 3) { const k = STAGE.t; await wait(1800); if (k === STAGE.t && STAGE.kind === "pin") setExpr("inspecting"); }
+    if (isWrong && wrong < 3) { const et = exprTick; await wait(1800); if (et === exprTick && STAGE.kind === "pin") setExpr("inspecting"); }
   }
   boxes.forEach((b, i) => {
     b.addEventListener("input", () => {
