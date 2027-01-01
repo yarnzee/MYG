@@ -83,20 +83,38 @@
   .top button.avbtn { width:48px; height:48px; min-height:48px; padding:0; border-radius:50%; background:var(--accent-bg, var(--surface)); box-shadow:inset 0 0 0 1px var(--line); display:grid; place-items:center; }
   .top button.avbtn:not(:disabled):active { transform:scale(.92); background:var(--accent-bg, var(--surface)); }
   @media (hover:hover) { .top button.avbtn:hover { background:var(--accent-bg, var(--surface)); } }
-  .avbtn .avatar-svg { width:36px; height:36px; display:block; animation:avfloat 3s ease-in-out infinite; }
+  .avbtn .avatar-svg { width:40px; height:34px; overflow:visible; display:block; animation:avfloat 3s ease-in-out infinite; }
   @keyframes avfloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-2px); } }
   .avx { opacity:0; transition:opacity .15s ease-in-out; }
   .avx.active { opacity:1; }
-  .avx.blink { transform-origin:center 54px; animation:avblink 4s infinite; }
+  .avx.blink { transform-box:fill-box; transform-origin:center; animation:avblink 4s infinite; }
   @keyframes avblink { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.1); } }
   .avbubble { position:absolute; inset-block-start:calc(100% + 12px); inset-inline-end:0; z-index:30; width:min(270px, 74vw); padding:14px 16px; border-radius:20px; background:var(--surface); color:var(--text); box-shadow:0 2px 6px rgba(16,24,40,.08), 0 12px 30px rgba(16,24,40,.22); transform-origin:calc(100% - 24px) 0; opacity:0; transform:scale(.7); transition:opacity .15s ease-out, transform .15s ease-out; pointer-events:none; }
   .avbubble.show { opacity:1; transform:none; transition-duration:.25s; pointer-events:auto; }
   .avbubble::before { content:""; position:absolute; inset-block-start:-7px; inset-inline-end:18px; width:16px; height:16px; background:var(--surface); border-radius:5px 0 0 0; transform:rotate(45deg); }
   .avbubble p { margin:0; }
+  .avbubble p:empty { display:none; }
+  .avbubble.quote .avq { margin-top:0; }
+  .avz { fill:#26386b; font-family:Inter, system-ui, sans-serif; font-weight:800; animation:avzz 2.4s ease-in-out infinite; }
+  .avz:nth-of-type(2) { animation-delay:.5s; } .avz:nth-of-type(3) { animation-delay:1s; }
+  @keyframes avzz { 0%,100% { transform:translate(0,0); opacity:.45; } 50% { transform:translate(3px,-5px); opacity:1; } }
+  .top button.avbtn { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+  .top button.avbtn.holding { animation:avhold 2s linear forwards; }
+  @keyframes avhold { from { box-shadow:inset 0 0 0 1px var(--line); } to { box-shadow:inset 0 0 0 4px var(--accent); } }
+  #remModal .gatecard { max-height:calc(100dvh - 32px); overflow-y:auto; }
+  #remModal label { display:block; margin:14px 0 6px; font-weight:700; font-size:14px; }
+  #remModal .lmsg.ok { color:var(--okc); }
+  .remlist { margin-top:18px; display:flex; flex-direction:column; gap:8px; }
+  .remlist h3 { margin:0 0 2px; font-size:14px; color:var(--muted); font-weight:700; }
+  .remitem { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:var(--field, var(--accent-bg)); }
+  .remitem .rt { flex:1; min-width:0; }
+  .remitem .rt b { display:block; font-size:15px; overflow-wrap:anywhere; }
+  .remitem .rt span { font-size:13px; color:var(--muted); }
+  #remModal .gatecard button.remx { margin:0; width:40px; min-height:40px; padding:0; flex:none; border-radius:50%; background:transparent; color:var(--muted); font-size:20px; line-height:1; box-shadow:none; }
   .avbubble .avh { font-size:18px; font-weight:800; letter-spacing:-.01em; }
   .avbubble .avq { margin-top:8px; font-size:15px; line-height:1.4; font-weight:700; }
   .avbubble .avm { margin-top:4px; font-size:14px; line-height:1.45; color:var(--muted); }
-  @media (prefers-reduced-motion: reduce) { .avbtn .avatar-svg, .avx.blink { animation:none; } .avbubble { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .avbtn .avatar-svg, .avx.blink, .avz, .top button.avbtn.holding { animation:none; } .avbubble { transition:none; } }
 
   button.ghost[data-back] { width:auto; margin:0 0 10px !important; padding:8px 14px 8px 8px; border:0; min-height:42px; border-radius:999px; color:var(--accent); background:var(--accent-bg); font-size:14px; font-weight:700; }
   .actions { display:flex; gap:8px; margin-top:14px; }
@@ -574,6 +592,20 @@
     </form>
   </div>
 
+  <div id="remModal" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="remH">
+    <div class="gatecard">
+      <h2 id="remH">Set a reminder for Miu to remind you</h2>
+      <p>Miu will remind you once, the next time you log in on that day.</p>
+      <label for="remDate">Date</label><input id="remDate" type="date">
+      <label for="remTitle">Title</label><input id="remTitle" maxlength="80" placeholder="e.g. Pay electricity bill" autocomplete="off">
+      <label for="remNote">About the reminder</label><textarea id="remNote" rows="3" maxlength="300" placeholder="Write the details here"></textarea>
+      <div id="remMsg" class="lmsg" aria-live="polite"></div>
+      <button type="button" id="remSave">Save reminder</button>
+      <div id="remList" class="remlist"></div>
+      <button type="button" class="linkbtn2" id="remClose">Close</button>
+    </div>
+  </div>
+
   <div id="termsGate" class="gate hidden" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="gatecard">
       <h2 id="gateTitle">Terms and Privacy Policy</h2>
@@ -589,19 +621,19 @@
     <div class="top">
       <div><h1 id="title">Red list</h1><p class="sub" id="count" style="margin:0"></p></div>
       <div class="avbox" id="avBox">
-        <button type="button" class="avbtn" id="avBtn" aria-label="Say hello" aria-expanded="false"><svg class="avatar-svg mini" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M50,14 C72,14 86,34 86,58 C86,78 73,88 50,88 C27,88 14,78 14,58 C14,34 28,14 50,14 Z" fill="#4A72E8"/>
-          <g class="avx expression-group active blink" data-expr="neutral" fill="#111111"><rect x="33" y="42" width="8" height="22" rx="4"/><rect x="59" y="42" width="8" height="22" rx="4"/></g>
-          <g class="avx expression-group" data-expr="happy" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round"><path d="M31 58 C31 46, 43 46, 43 58"/><path d="M57 58 C57 46, 69 46, 69 58"/></g>
-          <g class="avx expression-group" data-expr="surprised" fill="#111111"><rect x="30" y="36" width="12" height="32" rx="6"/><rect x="58" y="36" width="12" height="32" rx="6"/></g>
-          <g class="avx expression-group" data-expr="sad" fill="none" stroke="#111111" stroke-width="7" stroke-linecap="round"><line x1="34" y1="60" x2="41" y2="48"/><line x1="66" y1="60" x2="59" y2="48"/></g>
-          <g class="avx expression-group" data-expr="sleepy" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round"><path d="M31 52 C33 58, 41 58, 43 52"/><path d="M57 52 C59 58, 67 58, 69 52"/></g>
-          <g class="avx expression-group" data-expr="squinted" fill="#111111"><rect x="29" y="51" width="15" height="7" rx="3.5"/><rect x="56" y="51" width="15" height="7" rx="3.5"/></g>
-          <g class="avx expression-group" data-expr="calm" fill="#111111"><ellipse cx="37" cy="54" rx="8.5" ry="7.5"/><ellipse cx="63" cy="54" rx="8.5" ry="7.5"/></g>
-          <g class="avx expression-group" data-expr="inspecting" fill="#111111"><circle cx="37" cy="54" r="6.5"/><circle cx="63" cy="54" r="6.5"/></g>
-          <g class="avx expression-group" data-expr="confused" fill="none" stroke="#111111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 47 L44 54 L38 61"/><path d="M62 47 L56 54 L62 61"/></g>
+        <button type="button" class="avbtn" id="avBtn" aria-label="Say hello" aria-expanded="false"><svg class="avatar-svg mini" viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 65 10 C 93 10, 112 38, 114 66 C 116 88, 102 99, 65 99 C 28 99, 14 88, 16 66 C 18 38, 37 10, 65 10 Z" fill="#4A72E8"/>
+          <g class="avx active blink" data-expr="neutral"><rect x="44" y="48" width="9" height="24" rx="4.5" fill="#111827"/><rect x="77" y="48" width="9" height="24" rx="4.5" fill="#111827"/></g>
+          <g class="avx" data-expr="happy"><path d="M 38 62 A 11 11 0 0 1 60 62" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/><path d="M 70 62 A 11 11 0 0 1 92 62" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/></g>
+          <g class="avx" data-expr="surprised"><rect x="39" y="42" width="17" height="36" rx="8.5" fill="#111827"/><rect x="74" y="42" width="17" height="36" rx="8.5" fill="#111827"/></g>
+          <g class="avx" data-expr="sad"><rect x="44" y="51" width="9" height="22" rx="4.5" fill="#111827" transform="rotate(24 48.5 62)"/><rect x="77" y="51" width="9" height="22" rx="4.5" fill="#111827" transform="rotate(-24 81.5 62)"/></g>
+          <g class="avx" data-expr="sleepy"><path d="M 38 58 Q 49 69 60 58" fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round"/><path d="M 70 58 Q 81 69 92 58" fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round"/><text class="avz" x="96" y="46" font-size="13">z</text><text class="avz" x="105" y="32" font-size="19">Z</text><text class="avz" x="119" y="16" font-size="25">Z</text></g>
+          <g class="avx" data-expr="squinted"><rect x="36" y="57" width="22" height="8" rx="4" fill="#111827"/><rect x="72" y="57" width="22" height="8" rx="4" fill="#111827"/></g>
+          <g class="avx" data-expr="calm"><ellipse cx="47" cy="61" rx="13" ry="10" fill="#111827"/><ellipse cx="83" cy="61" rx="13" ry="10" fill="#111827"/></g>
+          <g class="avx" data-expr="inspecting"><circle cx="48" cy="61" r="8.5" fill="#111827"/><circle cx="82" cy="61" r="8.5" fill="#111827"/></g>
+          <g class="avx" data-expr="confused"><path d="M 45 48 Q 59 61 45 74" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/><path d="M 85 48 Q 71 61 85 74" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round"/></g>
         </svg></button>
-        <div class="avbubble" id="avBubble" role="status" hidden><p class="avh" id="avHi"></p><p class="avm">Hope you are having a good day.</p><p class="avq" id="avQ"></p></div>
+        <div class="avbubble" id="avBubble" role="status" hidden><p class="avh" id="avHi"></p><p class="avq" id="avQ"></p><p class="avm" id="avM"></p></div>
       </div>
     </div>
 
@@ -2351,7 +2383,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
   async function loadMembership() {
     const card = $("membCard");
     card.classList.add("hidden");
-    if (!isOwner) return;
+    if (!isOwner) { membInfo = null; return; }
     let r;
     try { r = await db.from("myg_membership").select("plan, expires_on").eq("id", 1).maybeSingle(); } catch (e) { return; }
     const row = r && r.data;
@@ -2366,6 +2398,10 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     left.textContent = expired ? "Expired " + (-d) + (d === -1 ? " day ago" : " days ago") : d === 0 ? "Ends today" : d === 1 ? "1 day left" : d + " days left";
     left.className = "mleft" + (expired ? " bad" : d <= MYG_WARN_DAYS ? " warn" : "");
     $("payNow").classList.toggle("due", d <= MYG_WARN_DAYS);
+    let renewed = !!(membInfo && membInfo.renewed);
+    try { const prev = localStorage.getItem("mygSeenExp"); if (prev && row.expires_on > prev && d > SOON_DAYS) renewed = true; localStorage.setItem("mygSeenExp", row.expires_on); } catch (e) {}
+    membInfo = { days: d, renewed };
+    if (typeof avSet === "function" && !$("avBubble").classList.contains("show")) avSet(restMood());
     drawTiers(); drawPeriods(); setAmount();
     card.classList.remove("hidden");
   }
@@ -2392,29 +2428,153 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       if (open) body.removeAttribute("inert"); else body.setAttribute("inert", "");
     });
   });
-  // ---- avatar greeting in the top-right corner ----
+  // ---- Miu, the avatar in the top-right corner ----
+  const AV_NAME = "Miu";
+  const SOON_DAYS = 3;            // sad when the MYG plan ends in this many days or fewer
+  const NIGHT_FROM = 21, NIGHT_TO = 5, VERY_LATE_TO = 4;   // sleepy 9 pm to 5 am; surprised at login 12 am to 4 am
   const avSet = n => document.querySelectorAll("#avBtn .avx").forEach(g => g.classList.toggle("active", g.dataset.expr === n));
-  let avTimer = 0;
+  let avTimer = 0, avQueue = [], membInfo = null;
   const AV_LINES = ["A full gym starts with one member who feels noticed. Say hello to someone today.", "Every renewal is a member saying they trust you.", "Small wins add up. Celebrate today's check-ins.", "The members who stop coming need a call, not a reminder. You've got this.", "Consistency built your gym. Keep showing up like you ask your members to.", "A friendly word at the front desk keeps members for months.", "Today's effort is next month's growth.", "Your gym changes lives, one workout at a time.", "Check the red list, make two calls, and win the day.", "A great gym is built on good habits. Yours are working.", "Remember why you started. Your members feel it too.", "Progress is quiet, then suddenly obvious. Keep going.", "Treat every member like a regular, and they will become one.", "Thank one member today. It travels further than you think.", "Strong gyms are built by owners who stay patient.", "Every member who stays is a story you helped write.", "Be the energy you want to see on the gym floor.", "One call today can save a membership.", "Your hard work is the reason people feel stronger.", "Slow days are for planning. Busy days are for celebrating.", "You are building something people rely on. That matters.", "Lead by example. Your team watches what you do.", "Good service is remembered longer than any offer.", "Take a moment to be proud of how far the gym has come.", "Show up, smile, repeat. That is the whole secret.", "Keep your promises to members and the rest follows.", "The best marketing is a member who loves coming in.", "Look after your team and they will look after your members.", "Rest well. A fresh owner makes a better gym.", "Today is a good day to make someone's workout better."];
+  const hourNow = () => Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kolkata" }).format(new Date()));
+  const isNight = h => h >= NIGHT_FROM || h < NIGHT_TO;
+  const soon = () => !!(membInfo && membInfo.days != null && membInfo.days <= SOON_DAYS);
+  const restMood = () => soon() ? "sad" : isNight(hourNow()) ? "sleepy" : "neutral";
   function avLine() {
     let last = -1; try { last = +localStorage.getItem("mygAvLine"); } catch (e) {}
     let i; do { i = Math.floor(Math.random() * AV_LINES.length); } while (i === last && AV_LINES.length > 1);
     try { localStorage.setItem("mygAvLine", String(i)); } catch (e) {}
     return AV_LINES[i];
   }
-  function greetText() {
-    const h = new Date().getHours();
-    return h < 12 ? "Good morning!" : h < 17 ? "Good afternoon!" : "Good evening!";
+  function greetText(h) {
+    return h < 4 ? "You're up late!" : h < 12 ? "Good morning!" : h < 17 ? "Good afternoon!" : h < NIGHT_FROM ? "Good evening!" : "Good night!";
   }
-  function avHide() { clearTimeout(avTimer); $("avBubble").classList.remove("show"); $("avBtn").setAttribute("aria-expanded", "false"); avSet("neutral"); setTimeout(() => { if (!$("avBubble").classList.contains("show")) $("avBubble").hidden = true; }, 160); }
-  function avGreet() {
+  function planLine() {
+    const d = membInfo.days;
+    return d < 0 ? "Your MYG plan has ended. Please renew." : d === 0 ? "Your MYG plan ends today." : "Your MYG plan ends in " + d + (d === 1 ? " day." : " days.");
+  }
+  const timeMood = h => h < VERY_LATE_TO ? "surprised" : isNight(h) ? "sleepy" : "happy";
+  function greetOpts() {
+    const h = hourNow(); let m = isNight(h) ? "Don't forget to get some rest." : "Hope you are having a good day.", mood = timeMood(h);
+    if (membInfo && membInfo.renewed) { m = "Thank you for renewing MYG!"; mood = "happy"; }
+    else if (soon()) { m = planLine(); mood = "sad"; }
+    return { hi: greetText(h), m, mood };
+  }
+  // 3 logins out of every 10 show a motivating line on its own; the other 7 show the greeting
+  function avDeckQuote() {
+    let d = []; try { d = JSON.parse(localStorage.getItem("mygAvDeck") || "[]"); } catch (e) {}
+    if (!Array.isArray(d) || !d.length) {
+      d = [1, 1, 1, 0, 0, 0, 0, 0, 0, 0];
+      for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    }
+    const v = d.pop(); try { localStorage.setItem("mygAvDeck", JSON.stringify(d)); } catch (e) {}
+    return v === 1;
+  }
+  function avShow(o) {
     clearTimeout(avTimer);
-    $("avHi").textContent = greetText(); $("avQ").textContent = avLine();
-    const b = $("avBubble"); b.hidden = false; void b.offsetWidth; b.classList.add("show");
-    $("avBtn").setAttribute("aria-expanded", "true"); avSet("happy");
-    avTimer = setTimeout(avHide, 6500);
+    $("avHi").textContent = o.hi || ""; $("avQ").textContent = o.q || ""; $("avM").textContent = o.m || "";
+    const b = $("avBubble"); b.classList.toggle("quote", !o.hi && !o.m);
+    b.hidden = false; void b.offsetWidth; b.classList.add("show");
+    $("avBtn").setAttribute("aria-expanded", "true"); avSet(o.mood || "happy");
+    avTimer = setTimeout(avHide, o.ms || 6500);
   }
-  $("avBtn").addEventListener("click", () => { $("avBubble").classList.contains("show") ? avHide() : avGreet(); });
+  function avHide(skipNext) {
+    clearTimeout(avTimer); $("avBubble").classList.remove("show"); $("avBtn").setAttribute("aria-expanded", "false"); avSet(restMood());
+    setTimeout(() => {
+      if ($("avBubble").classList.contains("show")) return;
+      $("avBubble").hidden = true;
+      if (skipNext !== true && avQueue.length) avShow(avQueue.shift());
+    }, 220);
+  }
+  function avSquint() {
+    avQueue = []; avHide(true); avSet("squinted");
+    clearTimeout(avTimer); avTimer = setTimeout(() => avSet(restMood()), 2500);
+  }
+  // ---- reminders: Miu reminds the owner once, on the day, at login ----
+  const REM_KEY = "mygReminders";
+  const remLocalGet = () => { try { return JSON.parse(localStorage.getItem(REM_KEY) || "[]"); } catch (e) { return []; } };
+  const remLocalSet = a => { try { localStorage.setItem(REM_KEY, JSON.stringify(a)); } catch (e) {} };
+  async function remList() {
+    let rows = [];
+    try { const r = await db.from("owner_reminders").select("id, remind_on, title, note").is("done_at", null).order("remind_on"); if (!r.error && r.data) rows = r.data; } catch (e) {}
+    return rows.concat(remLocalGet()).sort((x, y) => (x.remind_on < y.remind_on ? -1 : x.remind_on > y.remind_on ? 1 : 0));
+  }
+  async function remAdd(date, title, note) {
+    try { const r = await db.from("owner_reminders").insert({ remind_on: date, title, note: note || null }); if (!r.error) return; } catch (e) {}
+    const a = remLocalGet(); a.push({ id: "l" + Date.now(), remind_on: date, title, note: note || "" }); remLocalSet(a);   // table not set up yet: keep it on this phone
+  }
+  async function remRemove(id, done) {
+    if (String(id).startsWith("l")) { remLocalSet(remLocalGet().filter(x => x.id !== id)); return; }
+    try { if (done) await db.from("owner_reminders").update({ done_at: new Date().toISOString() }).eq("id", id); else await db.from("owner_reminders").delete().eq("id", id); } catch (e) {}
+  }
+  async function remDue() {
+    const t = istToday(), due = (await remList()).filter(r => r.remind_on <= t);
+    for (const r of due) await remRemove(r.id, true);
+    return due;
+  }
+  async function avLogin() {
+    avSet(restMood());
+    let due = []; try { due = await remDue(); } catch (e) {}
+    if (due.length) {
+      avQueue = due.slice(1).map(r => ({ hi: "Reminder", q: r.title, m: r.note, mood: "inspecting", ms: 10000 }));
+      avShow({ hi: "Reminder", q: due[0].title, m: due[0].note, mood: "inspecting", ms: 10000 });
+      return;
+    }
+    const forced = soon() || (membInfo && membInfo.renewed);
+    if (!forced && avDeckQuote()) avShow({ q: avLine(), mood: timeMood(hourNow()) });
+    else avShow(greetOpts());
+  }
+  async function renderRem() {
+    const box = $("remList"); box.replaceChildren();
+    let rows = []; try { rows = await remList(); } catch (e) {}
+    if (!rows.length) return;
+    box.append(el("h3", "", "Coming up"));
+    for (const r of rows) {
+      const it = el("div", "remitem"), t = el("div", "rt"), x = el("button", "remx", "\u00d7");
+      t.append(el("b", "", r.title), el("span", "", fmtDate(r.remind_on)));
+      x.type = "button"; x.setAttribute("aria-label", "Delete reminder " + r.title);
+      x.addEventListener("click", async () => { x.disabled = true; await remRemove(r.id, false); renderRem(); });
+      it.append(t, x); box.append(it);
+    }
+  }
+  function remMsg(t, ok) { const m = $("remMsg"); m.textContent = t; m.classList.toggle("ok", !!ok); }
+  function openReminders() {
+    clearTimeout(avTimer); avQueue = []; avHide(true);
+    $("remDate").min = istToday(); $("remDate").value = ""; $("remTitle").value = ""; $("remNote").value = ""; remMsg("");
+    $("remModal").classList.remove("hidden"); renderRem(); $("remTitle").focus();
+  }
+  const closeReminders = () => { $("remModal").classList.add("hidden"); avSet(restMood()); };
+  $("remClose").addEventListener("click", closeReminders);
+  $("remModal").addEventListener("click", e => { if (e.target === $("remModal")) closeReminders(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("remModal").classList.contains("hidden")) closeReminders(); });
+  $("remSave").addEventListener("click", async () => {
+    const date = $("remDate").value, title = $("remTitle").value.trim(), note = $("remNote").value.trim();
+    if (!title) { remMsg("Please write a title."); return; }
+    if (!date) { remMsg("Please pick a date."); return; }
+    if (date < istToday()) { remMsg("Please pick today or a later date."); return; }
+    $("remSave").disabled = true;
+    await remAdd(date, title, note);
+    $("remSave").disabled = false;
+    remMsg("Saved. " + AV_NAME + " will remind you on " + fmtDate(date) + ".", true);
+    $("remTitle").value = ""; $("remNote").value = ""; $("remDate").value = ""; renderRem();
+  });
+  // ---- tap, 3 quick taps, or hold for 2 seconds ----
+  (function () {
+    const btn = $("avBtn"); let taps = [], held = false, holdT = 0, hx = 0, hy = 0;
+    const stop = () => { clearTimeout(holdT); btn.classList.remove("holding"); };
+    btn.addEventListener("pointerdown", e => {
+      held = false; hx = e.clientX; hy = e.clientY; stop(); btn.classList.add("holding");
+      holdT = setTimeout(() => { held = true; btn.classList.remove("holding"); try { navigator.vibrate && navigator.vibrate(30); } catch (x) {} openReminders(); }, 2000);
+    });
+    btn.addEventListener("pointermove", e => { if (Math.abs(e.clientX - hx) > 12 || Math.abs(e.clientY - hy) > 12) stop(); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(ev => btn.addEventListener(ev, stop));
+    btn.addEventListener("contextmenu", e => e.preventDefault());
+    btn.addEventListener("click", () => {
+      if (held) { held = false; return; }
+      const now = Date.now(); taps = taps.filter(t => now - t < 1800); taps.push(now);
+      if (taps.length >= 3) { taps = []; avSquint(); return; }
+      if ($("avBubble").classList.contains("show")) avHide(true); else avShow(greetOpts());
+    });
+  })();
   document.addEventListener("click", e => { if ($("avBubble").classList.contains("show") && !$("avBox").contains(e.target)) avHide(); });
   // ---- log out automatically after a long time with no use ----
   const IDLE_MINUTES = 60;
@@ -2584,7 +2744,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
       ? "Full access: members, check-ins, money, reports, freezing and cancelling, payment corrections, PINs and staff accounts."
       : "Can do: check members in, add and renew members, red list, renewals, alerts, and fix a member's name or phone. Money, reports, PINs and staff accounts are owner only.";
     $("posterCard").classList.toggle("hidden", !isOwner);
-    loadMembership();
+    const membP = loadMembership();
     currentUser = user; touchActive(true);
     hideSplash();
     $("loginView").classList.add("hidden");
@@ -2594,7 +2754,7 @@ var QRCode=__r('index');window.makeQR=function(t){var q=new QRCode(-1,QRErrorCor
     document.body.classList.add("in-app");
     say("");
     setTab("red");
-    setTimeout(avGreet, 900);
+    Promise.race([membP, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(avLogin, 700));
     checkTerms();
     refreshAlertCount(); refreshLiveCount(); refreshRenewCount();
     clearInterval(alertTimer);
